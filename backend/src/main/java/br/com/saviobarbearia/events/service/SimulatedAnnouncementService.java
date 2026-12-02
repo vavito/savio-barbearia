@@ -33,7 +33,7 @@ public class SimulatedAnnouncementService {
         var data = Map.of(
                 "type", "announcement.v1",
                 "eventId", eventId.toString(),
-                "text", "Anuncio de teste enviado pelo backend da barbearia.",
+                "text", "Faala jogador. Seu próximo cliente é o Pedro. O corte está marcado para as duas e meia da tarde.",
                 "createdAtMillis", Long.toString(now.toEpochMilli()),
                 "expiresAtMillis", Long.toString(now.plus(Duration.ofMinutes(30)).toEpochMilli()));
         log.info("fcm_send_attempt eventId={} deviceId={}", eventId, deviceId);

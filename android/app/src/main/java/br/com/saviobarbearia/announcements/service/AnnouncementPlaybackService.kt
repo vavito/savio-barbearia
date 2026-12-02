@@ -11,12 +11,14 @@ import android.graphics.drawable.Icon
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
+import android.media.MediaPlayer
 import android.os.Build
 import android.os.IBinder
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.util.Log
 import br.com.saviobarbearia.R
+import br.com.saviobarbearia.BuildConfig
 import br.com.saviobarbearia.announcements.domain.AnnouncementEvent
 import br.com.saviobarbearia.announcements.domain.AnnouncementStatus
 import br.com.saviobarbearia.announcements.repository.AnnouncementQueueRepository
@@ -43,6 +45,7 @@ class AnnouncementPlaybackService : Service() {
     private var stopRequested = false
 
     private var textToSpeech: TextToSpeech? = null
+    private var clipPlayer: MediaPlayer? = null
     private var ttsReady: CompletableDeferred<Boolean>? = null
     private var activeEventId: String? = null
     private var pendingSpeechResult: CompletableDeferred<SpeechResult>? = null
@@ -79,6 +82,7 @@ class AnnouncementPlaybackService : Service() {
     override fun onDestroy() {
         serviceScope.cancel()
         queueSignal.close()
+        releaseClip()
         abandonAudioFocus()
         textToSpeech?.stop()
         textToSpeech?.shutdown()
@@ -174,6 +178,9 @@ class AnnouncementPlaybackService : Service() {
     }
 
     private suspend fun speak(event: AnnouncementEvent): SpeechResult {
+        if (BuildConfig.DEBUG && event.text == CEDAR_TEST_TEXT) {
+            return playCedarClip()
+        }
         if (!ensureSpeechEngine()) {
             return SpeechResult.failed(TextToSpeech.ERROR, "TTS engine unavailable")
         }
@@ -205,6 +212,46 @@ class AnnouncementPlaybackService : Service() {
             result.complete(SpeechResult.failed(speakResult, "TTS speak() failed"))
         }
         return result.await()
+    }
+
+    private suspend fun playCedarClip(): SpeechResult {
+        if (stopRequested) return SpeechResult.interrupted("stopped by user")
+        if (!requestTransientAudioFocus()) {
+            return SpeechResult(AnnouncementStatus.FAILED, PLAYBACK_FOCUS_DENIED, "audio focus denied", null)
+        }
+        val result = CompletableDeferred<SpeechResult>()
+        pendingSpeechResult = result
+        try {
+            val resource = resources.getIdentifier("cedar_preview", "raw", packageName)
+            check(resource != 0) { "Cedar debug clip unavailable" }
+            val player = checkNotNull(MediaPlayer.create(
+                this, resource, speechAudioAttributes, AudioManager.AUDIO_SESSION_ID_GENERATE,
+            ))
+            clipPlayer = player
+            player.setOnCompletionListener { result.complete(SpeechResult.completed()) }
+            player.setOnErrorListener { _, _, _ ->
+                result.complete(SpeechResult.failed(TextToSpeech.ERROR, "Cedar playback failed"))
+                true
+            }
+            if (stopRequested || result.isCompleted) {
+                return SpeechResult.interrupted("playback interrupted before start")
+            }
+            updateNotification(R.string.playback_notification_speaking)
+            activeEventId?.let { sendPlaybackState(it, PLAYBACK_SPEAKING) }
+            player.start()
+            return result.await()
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: RuntimeException) {
+            return SpeechResult.failed(TextToSpeech.ERROR, "Cedar clip unavailable or playback failed")
+        } finally {
+            releaseClip()
+        }
+    }
+
+    private fun releaseClip() {
+        clipPlayer?.release()
+        clipPlayer = null
     }
 
     private suspend fun ensureSpeechEngine(): Boolean {
@@ -279,6 +326,7 @@ class AnnouncementPlaybackService : Service() {
     private fun stopQueueProcessing() {
         stopRequested = true
         if (activeEventId != null) {
+            releaseClip()
             textToSpeech?.stop()
             pendingSpeechResult?.complete(SpeechResult.interrupted("stopped by user"))
         } else {
@@ -321,6 +369,7 @@ class AnnouncementPlaybackService : Service() {
         if (focusChange == AudioManager.AUDIOFOCUS_GAIN || activeEventId == null) return
 
         val eventId = activeEventId ?: return
+        releaseClip()
         textToSpeech?.stop()
         pendingSpeechResult?.complete(
             SpeechResult.interrupted("audio focus lost", PLAYBACK_FOCUS_LOST),
@@ -436,6 +485,7 @@ class AnnouncementPlaybackService : Service() {
     }
 
     companion object {
+        private const val CEDAR_TEST_TEXT = "Faala jogador. Seu próximo cliente é o Pedro. O corte está marcado para as duas e meia da tarde."
         const val ACTION_PROCESS_QUEUE = "br.com.saviobarbearia.action.PROCESS_QUEUE"
         const val ACTION_STOP = "br.com.saviobarbearia.action.STOP_ANNOUNCEMENT"
         const val ACTION_PLAYBACK_STATE = "br.com.saviobarbearia.action.PLAYBACK_STATE"

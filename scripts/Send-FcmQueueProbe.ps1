@@ -31,7 +31,7 @@ if ($Expired) {
     $createdAt = $now.AddMinutes(-31)
     $expiresAt = $now.AddMinutes(-1)
 }
-$data = @{type='announcement.v1';eventId=$EventId;text='Teste remoto da fila. Este aviso veio pelo Firebase.';createdAtMillis=[string]$createdAt.ToUnixTimeMilliseconds();expiresAtMillis=[string]$expiresAt.ToUnixTimeMilliseconds()}
+$data = @{type='announcement.v1';eventId=$EventId;text='Faala jogador. Seu próximo cliente é o Pedro. O corte está marcado para as duas e meia da tarde.';createdAtMillis=[string]$createdAt.ToUnixTimeMilliseconds();expiresAtMillis=[string]$expiresAt.ToUnixTimeMilliseconds()}
 $body = @{message=@{fid=$fid;data=$data;android=@{priority='HIGH';ttl='120s'}}} | ConvertTo-Json -Depth 6 -Compress
 try {
     $response = Invoke-RestMethod -Uri 'https://fcm.googleapis.com/v1/projects/savio-barbearia-teste/messages:send' -Method Post -Headers @{Authorization=('Bearer '+$auth.access_token)} -ContentType 'application/json; charset=utf-8' -Body ([Text.Encoding]::UTF8.GetBytes($body))
