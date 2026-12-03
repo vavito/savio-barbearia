@@ -5,7 +5,6 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.speech.tts.TextToSpeech
@@ -14,6 +13,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.core.content.ContextCompat
 import br.com.saviobarbearia.BuildConfig
 import br.com.saviobarbearia.announcements.domain.ANNOUNCEMENT_TTL_MILLIS
 import br.com.saviobarbearia.announcements.domain.AnnouncementEvent
@@ -290,15 +290,12 @@ class VoiceTestViewModel(application: Application) : AndroidViewModel(applicatio
         uiState = uiState.copy(availability = availability)
     }
 
-    @Suppress("DEPRECATION")
     private fun registerPlaybackStateReceiver() {
         val context = getApplication<Application>().applicationContext
         val filter = IntentFilter(AnnouncementPlaybackService.ACTION_PLAYBACK_STATE)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            context.registerReceiver(playbackStateReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
-        } else {
-            context.registerReceiver(playbackStateReceiver, filter)
-        }
+        ContextCompat.registerReceiver(
+            context, playbackStateReceiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED,
+        )
         receiverRegistered = true
     }
 
