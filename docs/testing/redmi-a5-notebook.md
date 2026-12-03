@@ -25,15 +25,25 @@ Leia `AGENTS.md`, [plano remoto](../remote-implementation-plan.md), [voz dos an�
 - `android/local.properties` configurado e ignorado pelo Git. ADB disponível pelo caminho completo `%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe`; não é necessário alterar o PATH global.
 - Backend: `mvnw.cmd verify -B -ntp` concluiu com sucesso; o projeto ainda não possui testes automatizados. JAR iniciado localmente, `GET /actuator/health` retornou `UP` e o processo de teste foi encerrado.
 - Áudio remoto: implementação preparada para reproduzir `cedar_preview` na variante debug quando o evento contém a frase de referência. Backend e script de probe foram alinhados com essa frase. Conferência auditiva e de interrupções ainda depende do aparelho.
-- Build Android completo: bloqueado pela ausência de `android/app/google-services.json`. Não foi criado arquivo substituto nem APK pronto para instalação.
+- Primeira tentativa de build Android completo: bloqueada pela ausência de `android/app/google-services.json`; configuração fornecida posteriormente pelo usuário, conforme continuação abaixo.
 - Compilação isolada: `.\gradlew.bat :app:compileDebugKotlin -x :app:processDebugGoogleServices --console=plain` concluiu com sucesso, sem inventar configuração Firebase. Houve um aviso de API de acessibilidade obsoleta em `AgendaPrototype.kt`, fora desta alteração. Esse comando verifica o código Kotlin, mas não substitui o build completo nem valida FCM.
 - Lint: a tentativa com `:app:lintDebug` e a tarefa Google Services excluída foi bloqueada em `mapDebugSourceSetPaths`, que depende da saída de Google Services. Reexecutar com o arquivo real antes de instalar.
-- Credencial de serviço Firebase: ausente no caminho documentado `%LOCALAPPDATA%\SavioBarbearia\credentials\firebase-admin.json`. O envio real não foi executado. Configurar `GOOGLE_APPLICATION_CREDENTIALS` ao disponibilizar a credencial fora do repositório e definir `SAVIO_TEST_API_KEY` no processo que inicia o backend.
+- Credencial de serviço Firebase: inicialmente ausente; configuração concluída na continuação abaixo. O envio real não foi executado.
+
+### Continuação — arquivos Firebase fornecidos
+
+- `android/app/google-services.json` conferido: projeto `savio-barbearia-teste` e pacote `br.com.saviobarbearia`. Arquivo ignorado pelo Git.
+- Credencial `firebase-admin.json` fornecida em Downloads: tipo de conta de serviço, projeto e leitura da chave RSA validados sem imprimir conteúdo.
+- Arquivo movido de Downloads para `%LOCALAPPDATA%\SavioBarbearia\credentials\firebase-admin.json`. Pasta e arquivo com herança removida e acesso concedido somente ao usuário atual e SYSTEM.
+- Variável de usuário `GOOGLE_APPLICATION_CREDENTIALS` configurada para esse caminho. Para um terminal já aberto, carregar antes de iniciar o backend: `$env:GOOGLE_APPLICATION_CREDENTIALS = [Environment]::GetEnvironmentVariable('GOOGLE_APPLICATION_CREDENTIALS', 'User')`. Definir também `SAVIO_TEST_API_KEY` nesse processo; não registrar o valor no Git.
+- Autenticação de envio e permissões Firebase ainda dependem do teste remoto; a validação local do JSON não confirma entrega.
+- Build completo e lint: `.\gradlew.bat :app:assembleDebug :app:lintDebug --console=plain` concluiu com sucesso com os arquivos reais. Corrigidos o escape do caminho Windows em `local.properties` e o registro do receptor interno via `ContextCompat.registerReceiver` com `RECEIVER_NOT_EXPORTED`. Cache `.kotlin/` incluído no `.gitignore`.
+- APK disponível em `android/app/build/outputs/apk/debug/app-debug.apk`. Assinatura debug verificada por `apksigner`; recursos Cedar presentes no pacote. Lint sem erros, com 26 avisos (incluindo recomendações de dependências, recursos acessados por nome e callback legado de token FCM). Relatório local em `android/app/build/reports/lint-results-debug.html`.
 
 ### Pendências para continuar
 
-1. Disponibilizar o `google-services.json` original do projeto `savio-barbearia-teste` em `android/app/` e a credencial de envio fora do repositório. Não colar chaves em documentos ou commits.
-2. A partir de `android/`, executar `.\gradlew.bat :app:assembleDebug :app:lintDebug` no PowerShell.
+1. Preservar os arquivos Firebase locais fora dos commits. Não colar chaves em documentos.
+2. Para atualizar o APK, a partir de `android/`, executar `.\gradlew.bat :app:assembleDebug :app:lintDebug` no PowerShell.
 3. Com o Redmi disponível, registrar modelo e Android/API sem número de série; instalar o APK e validar o mesmo áudio no botão e no evento remoto.
 4. Repetir a matriz funcional da issue #1, incluindo parar o clipe, perda de foco, mídia/Bluetooth, duplicatas e expiração. Registrar `eventId`, estado final e resultado auditivo separadamente.
 
