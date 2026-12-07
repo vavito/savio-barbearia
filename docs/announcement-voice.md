@@ -22,7 +22,14 @@ A frase é um exemplo de lembrete. Nome do cliente, serviço e horário virão d
 - Usuário aprovou de ouvido a revisão no Redmi em 07/12/2026 após instalação e uso do botão de teste. A conferência remota da nova revisão ainda não foi repetida. Ajuste de volume na interface fica como [implementação futura](product-requirements.md), mantendo a pausa fixa.
 - Fonte anterior recuperável pelo Git em `d18a6fe:android/app/src/debug/res/raw/cedar_preview.m4a`. Processamento: dividir em 1,7 s, inserir silêncio mono/24 kHz de 1 s, concatenar e aplicar `volume=4dB`; saída AAC mono/24 kHz a 128 kbit/s. Evitar reaplicar ganho sobre a versão já processada.
 
-## Pendente para o teste no Redmi A5
+## Segunda revisão de volume para a caixa definitiva — 07/12/2026
+
+- Após experimentar a caixa em que o sistema ficará conectado, o usuário pediu mais volume. A aprovação anterior não foi suficiente para esse acessório.
+- Refeito o áudio a partir da fonte original em `d18a6fe`, preservando a inserção de 1 segundo de silêncio em 1,7 s. Aplicado `loudnorm=I=-14:TP=-2:LRA=7`, com saída AAC mono/24 kHz a 128 kbit/s. A normalização dinâmica eleva o nível médio limitando os picos, em vez de apenas somar ganho e saturar.
+- Arquivo final medido: -14,94 LUFS integrados, pico verdadeiro -1,91 dBTP, duração 8,9 s. Versão anterior: -20,61 LUFS; aumento de aproximadamente 5,7 LU. Pausa e sincronização visual preservadas.
+- Botão e anúncio remoto usam o mesmo recurso atualizado. Avaliação auditiva na caixa definitiva ainda pendente; o volume do celular e da caixa também influencia o resultado.
+
+## Validação inicial no Redmi A5
 
 - [x] Validar no aparelho a implementação do aviso remoto com o mesmo clipe aprovado do botão **Ouvir Cedar**, com o toque de três notas, a pausa e a fala.
 - [x] Confirmar no Redmi A5 que o botão e o aviso remoto tocam o mesmo áudio.
