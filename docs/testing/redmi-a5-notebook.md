@@ -95,3 +95,11 @@ Nenhum resultado funcional, consumo de bateria ou versão de Android foi registr
 - Depois enviado o controle válido `redmi-expired-control-20261207-01` para processar a fila.
 - Room confirmou o vencido em `EXPIRED`, zero tentativas, motivo `expired`; controle em `COMPLETED`, uma tentativa, sem erro. Log confirmou conclusão do controle às 15:34:37 (horário do aparelho).
 - Usuário confirmou que o primeiro envio ficou silencioso e apenas o controle válido tocou uma vez, completo.
+
+### Perda e retorno de rede — 07/12/2026
+
+- Usuário desligou a conexão do Redmi, mantendo USB conectado. ADB confirmou `Active default network: none` antes do envio e novamente após o aceite pelo Firebase.
+- Evento `redmi-offline-20261207-01` enviado via script com TTL FCM de 120 segundos. Enquanto sem rede, diagnóstico manteve o evento anterior e o Room continha zero entradas para esse ID.
+- Usuário religou o Wi-Fi e confirmou que o anúncio tocou ao reconectar. Consulta posterior confirmou rede padrão ativa e diagnóstico com o mesmo evento, salvo e com reprodução solicitada.
+- Room confirmou `redmi-offline-20261207-01` em `COMPLETED`, uma tentativa, sem erro.
+- Resultado cobre a reconexão dentro do prazo de entrega deste teste; não valida indisponibilidade maior que o TTL, sincronização da agenda ou entrega imediata em qualquer condição.
