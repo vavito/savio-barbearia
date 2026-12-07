@@ -59,20 +59,19 @@ Confirmar como tratar combinações não listadas, se todas as técnicas de sobr
 - Definir o efeito da ausência de resposta. Não foi autorizado cancelar automaticamente um atendimento por falta de confirmação.
 - Reservas feitas entre 10 e 15 minutos antes não podem receber um lembrete 15 minutos antes da criação. Proposta a confirmar: enviar confirmação imediata da reserva, sem lembrete retroativo/duplicado; definir também o aviso ao barbeiro nesse caso.
 
-## Tolerância de atraso — decisão de 07/12/2026
+## Atrasos e encaixes — decisão revisada em 07/12/2026
 
-- Usuário decidiu permitir 5 minutos de atraso mesmo quando o próximo atendimento começa imediatamente após o término previsto, aceitando essa flexibilidade na operação.
-- Somar à tolerância base a folga entre o término previsto e o próximo atendimento, com teto total de 20 minutos: `min(20, 5 + max(0, folgaEmMinutos))`.
-- Exemplo para corte de 30 minutos às 14:00: próximo cliente às 14:30 → 5 min; às 14:35 → 10 min; às 15:00 → 20 min. Usuário confirmou manter os 20 minutos, em vez do teto de 15 sugerido anteriormente.
-- A regra pode atrasar o atendimento seguinte em até 5 minutos; não implica reduzir automaticamente a duração do serviço ou deslocar todas as reservas da agenda.
-- A tolerância automática deve respeitar almoço e fechamento: o serviço inteiro precisa terminar até o limite. Se o atraso ultrapassar esse limite, esposa/barbeiro decide se abre exceção; não autorizar automaticamente. Decisão aprovada pelo usuário em 07/12/2026 e prevalece sobre a tolerância base de 5 minutos.
-- Ainda definir tratamento quando não há próximo cliente e se a tolerância é fixada na reserva ou recalculada quando a agenda muda.
-- Ao ultrapassar a tolerância, avisar a esposa/barbeiro para decidir se ainda atende ou oferece reagendamento. Não cancelar automaticamente. Decisão aprovada pelo usuário em 07/12/2026; mecanismo para identificar chegada/atraso e canal do aviso humano ainda precisam ser definidos.
+- Não mostrar nem comunicar ao cliente um tempo de tolerância de atraso.
+- Quando o cliente chegar atrasado, o barbeiro decide manualmente, conforme a situação real, se ainda consegue atender ou encaixar em outro horário.
+- Não cancelar, prometer atendimento, autorizar encaixe ou deslocar os demais agendamentos automaticamente por causa do atraso.
+- A revisão substitui a proposta anterior de base de 5 minutos, teto de 20 minutos e cálculo de tolerância conforme a folga. Não implementar esse cálculo nem gatilhos automáticos baseados nesses limites nesta etapa.
+- A disponibilidade oferecida para novas reservas continua respeitando duração dos serviços, almoço, fechamento e ausência de sobreposição. Exceções operacionais por atraso ficam com o barbeiro.
+- Definir como o barbeiro registra no sistema o atendimento realizado, a mudança de horário ou outra decisão manual para manter a agenda coerente.
 
 ## Operação e atendimento — respostas do cliente em 07/12/2026
 
 - Usar o número atual da barbearia, já utilizado no WhatsApp Business.
-- Objetivo inicial: automatizar o atendimento completo. Cliente pode marcar, cancelar e reagendar pelo WhatsApp sem aprovação do barbeiro.
+- Cliente pode marcar, cancelar e reagendar pelo WhatsApp sem aprovação do barbeiro, dentro das regras de disponibilidade. A operação terá ações manuais do barbeiro, especialmente atrasos, encaixes e exceções; não pressupor operação inteiramente automática.
 - Preservar a possibilidade de atendimento manual pelo celular. A esposa do barbeiro supervisionará as mensagens; ele também poderá acompanhar, com menor frequência.
 - Somente o barbeiro tem acesso ao número para receber códigos de confirmação atualmente. Nenhuma senha ou código foi solicitado ou armazenado.
 - Segundo o usuário, ainda não existe conta empresarial na Meta; ele pretende criar a estrutura a partir de sua própria conta. Titularidade do portfólio da barbearia e acessos administrativos devem ser definidos antes da integração.
@@ -94,7 +93,7 @@ Campos deixados em branco pelo usuário permanecem pendentes; não assumir regra
 | Atendimento humano | Como a esposa/barbeiro assume uma conversa, pausa a automação e a reativa |
 | Alterações manuais | Como registrar na agenda as marcações feitas pessoalmente ou em conversa manual |
 | Confirmação | Serviços cobertos, ausência de resposta e reserva feita a menos de 15 min do início |
-| Atraso | Ausência de próximo cliente, momento do cálculo, identificação de chegada/atraso e canal de aviso humano; base de 5 min, teto de 20 min, limites de almoço/fechamento e intervenção humana ao exceder já decididos |
+| Atraso e encaixe | Como registrar a decisão manual do barbeiro na agenda; não exibir tolerância nem calcular autorização automática por atraso |
 
 ### Integração do número existente
 
