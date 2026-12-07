@@ -24,6 +24,38 @@ Quando o cliente cancelar o atendimento:
 
 Os horários apresentados devem vir da disponibilidade real da agenda. O fluxo de escolha e confirmação do novo horário ainda precisa ser implementado.
 
+## Operação e atendimento — respostas do cliente em 07/12/2026
+
+- Usar o número atual da barbearia, já utilizado no WhatsApp Business.
+- Objetivo inicial: automatizar o atendimento completo. Cliente pode marcar, cancelar e reagendar pelo WhatsApp sem aprovação do barbeiro.
+- Preservar a possibilidade de atendimento manual pelo celular. A esposa do barbeiro supervisionará as mensagens; ele também poderá acompanhar, com menor frequência.
+- Somente o barbeiro tem acesso ao número para receber códigos de confirmação atualmente. Nenhuma senha ou código foi solicitado ou armazenado.
+- Segundo o usuário, ainda não existe conta empresarial na Meta; ele pretende criar a estrutura a partir de sua própria conta. Titularidade do portfólio da barbearia e acessos administrativos devem ser definidos antes da integração.
+- Equipe: apenas um barbeiro. Não permitir atendimentos sobrepostos; ele atende uma pessoa por vez. Não há escolha de profissional nesta etapa.
+- Lembrete ao cliente confirmado para todos os atendimentos, 15 minutos antes, referente ao serviço e horário agendados. A redação exata ainda será definida.
+- Redmi ficará na barbearia com internet e caixa Bluetooth.
+
+### Informações ainda em coleta
+
+Campos deixados em branco pelo usuário permanecem pendentes; não assumir regras padrão sem confirmação.
+
+| Assunto | Informação pendente |
+|---|---|
+| Expediente | Dias de trabalho, abertura/fechamento, almoço, folgas e exceções |
+| Antecedência de reserva | Quanto tempo antes o cliente pode marcar |
+| Serviços | Nomes, preços, duração e combinações como corte + barba |
+| Cancelamento | Prazo mínimo e liberação imediata ou não do horário para outra pessoa |
+| Mensagem de lembrete | Texto exato a ser enviado ao cliente |
+| Atendimento humano | Como a esposa/barbeiro assume uma conversa, pausa a automação e a reativa |
+| Alterações manuais | Como registrar na agenda as marcações feitas pessoalmente ou em conversa manual |
+
+### Integração do número existente
+
+- A documentação da Meta descreve coexistência entre WhatsApp Business app e Cloud API no mesmo número, com sincronização de mensagens individuais. O fluxo documentado tem requisitos próprios, incluindo integração por Solution Partner ou Tech Provider e Embedded Signup. Validar disponibilidade e caminho de integração para esta conta; ainda não há conexão criada.
+- Atendimento manual e automático exigem coordenação por conversa para evitar respostas simultâneas e mudanças conflitantes na agenda. Essa regra ainda precisa ser desenhada, sem retirar a autonomia de agendamento solicitada pelo cliente.
+- Recomendação de organização a confirmar: manter ativos e acesso administrativo da barbearia sob controle do cliente, concedendo acesso técnico ao desenvolvedor; o uso da conta pessoal do desenvolvedor para iniciar a configuração não deve ser confundido com definição de titularidade.
+- Fonte oficial consultada em 07/12/2026: [Meta — Onboard WhatsApp Business app users](https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users).
+
 ## Ajuste de volume dos avisos — implementação futura
 
 - Incluir somente um controle de volume em **Avisos por voz**, com preferência salva no aparelho.
