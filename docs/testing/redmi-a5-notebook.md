@@ -66,3 +66,11 @@ Nenhum resultado funcional, consumo de bateria ou versão de Android foi registr
 - O anúncio local funcionou com a tela desligada, interrompeu a música e, ao terminar, a música voltou sozinha.
 - Evidência auditiva informada pelo usuário; não foram correlacionados `eventId`, tentativa ou logs deste teste local.
 - Não confirma entrega FCM em segundo plano ou sob bloqueio de tela, nem uso de Bluetooth. App de música e saída de áudio usados não foram identificados.
+
+### FCM com música e tela desligada — 07/12/2026
+
+- Usuário preparou música tocando e tela desligada. Antes do envio, ADB confirmou `mWakefulness=Asleep`.
+- Script `Send-FcmQueueProbe.ps1` enviou `redmi-screenoff-music-1fff6982`, aceito pelo Firebase. Android registrou recebimento e solicitação de reprodução às 15:31:00; log `playback_result` registrou `COMPLETED`, tentativa 1, às 15:31:11 (horários do aparelho).
+- Consulta ao Room confirmou o mesmo ID em `COMPLETED`, uma tentativa, sem erro.
+- Usuário confirmou que ouviu o anúncio remoto e que a música pausou e retomou sozinha ao terminar.
+- Validação cobre o envio pelo script FCM com tela desligada. Bloqueio por senha, Doze, Bluetooth e envio pela rota Spring Boot ainda não foram confirmados neste cenário.
