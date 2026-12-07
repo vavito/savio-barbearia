@@ -57,7 +57,7 @@ Confirmar como tratar combinações não listadas, se todas as técnicas de sobr
 - Usuário solicitou oferecer **Confirmar atendimento** e **Remarcar** no lembrete de corte/barba.
 - Confirmar se essas opções também se aplicam aos demais serviços.
 - Definir o efeito da ausência de resposta. Não foi autorizado cancelar automaticamente um atendimento por falta de confirmação.
-- Reservas feitas entre 10 e 15 minutos antes não podem receber um lembrete 15 minutos antes da criação. Proposta a confirmar: enviar confirmação imediata da reserva, sem lembrete retroativo/duplicado; definir também o aviso ao barbeiro nesse caso.
+- Para reservas feitas com pelo menos 10 e menos de 15 minutos de antecedência, enviar confirmação ao cliente e aviso ao barbeiro imediatamente, sem lembrete retroativo ou duplicado. Regra aprovada em 07/12/2026. Na fronteira de exatamente 15 minutos, o disparo imediato deve ser unificado para evitar duplicação com o lembrete previsto.
 
 ## Atrasos e encaixes — decisão revisada em 07/12/2026
 
@@ -99,7 +99,7 @@ Campos deixados em branco pelo usuário permanecem pendentes; não assumir regra
 | Mensagem de lembrete | Texto exato a ser enviado ao cliente |
 | Atendimento humano | Como a esposa/barbeiro assume uma conversa, pausa a automação e a reativa |
 | Alterações manuais | Acesso da esposa ao app, permissões para exceções e operação sem internet; criação, remarcação e cancelamento pelo app já aprovados |
-| Confirmação | Serviços cobertos, ausência de resposta e reserva feita a menos de 15 min do início |
+| Confirmação | Serviços cobertos e ausência de resposta; confirmação ao cliente e aviso ao barbeiro imediatos para reserva com 10 a menos de 15 min, sem duplicação, já aprovados |
 | Atraso e encaixe | Registro de chegada/conclusão e permissões para exceções; mudanças de horário pelo app aprovadas, sem exibir tolerância ou calcular autorização automática por atraso |
 
 ### Integração do número existente
