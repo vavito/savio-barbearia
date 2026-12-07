@@ -81,3 +81,10 @@ Nenhum resultado funcional, consumo de bateria ou versão de Android foi registr
 - Evento `redmi-removed-recents-20261207-01` aceito pelo Firebase via script. Consulta inicial ao Room mostrou `PLAYING`, tentativa 1; consulta posterior confirmou `COMPLETED`, tentativa 1, sem erro.
 - Log `playback_result` confirmou o mesmo ID em `COMPLETED` às 15:32:42 (horário do aparelho).
 - Usuário confirmou que ouviu o anúncio completo. Resultado específico para remoção dos recentes; não valida force-stop ou reinício.
+
+### Deduplicação após conclusão — 07/12/2026
+
+- Reenviado pelo script o mesmo evento `redmi-removed-recents-20261207-01`, já concluído.
+- Firebase aceitou o reenvio; diagnóstico persistido e log `fcm_received` às 15:33:29 indicaram `Evento duplicado; fila preservada.`.
+- Room manteve uma única entrada `COMPLETED`, tentativa 1, sem erro. Não houve nova tentativa de reprodução.
+- Usuário confirmou que o celular ficou silencioso, sem repetir o anúncio.
