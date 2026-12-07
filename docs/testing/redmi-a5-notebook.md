@@ -132,3 +132,10 @@ Nenhum resultado funcional, consumo de bateria ou versão de Android foi registr
 - Executado `am force-stop br.com.saviobarbearia`; consulta confirmou `stopped=true`. Banco manteve a mesma entrada `PENDING`, zero tentativas.
 - App reaberto pela Activity, com `Status: ok`. Nova consulta confirmou a pendência preservada, ainda com zero tentativas.
 - Persistência após force-stop confirmada. Reinício do aparelho e envio do controle válido após reabertura ainda pendentes nesta etapa; não foi testada entrega enquanto o app estava em force-stop.
+
+### Recuperação após reinício e reabertura — 07/12/2026
+
+- Usuário reiniciou, desbloqueou e reabriu o app. ADB mostrou aproximadamente 82 segundos desde o boot; Room manteve `redmi-recovery-20261207-01` em `PENDING`, zero tentativas, sem erro antes do controle.
+- Evento válido `redmi-recovery-control-20261207-01` aceito pelo Firebase via script após a reabertura.
+- Ao processar a fila, a pendência vencida passou a `EXPIRED`, zero tentativas, motivo `expired`; controle passou a `COMPLETED`, uma tentativa, sem erro. Log confirmou conclusão do controle às 15:52:03 (horário do aparelho).
+- Usuário confirmou que ouviu o controle completo. Persistência e retomada após reinício com reabertura confirmadas; não implica recebimento automático antes do primeiro desbloqueio ou sem reabrir o app.
