@@ -24,6 +24,48 @@ Quando o cliente cancelar o atendimento:
 
 Os horários apresentados devem vir da disponibilidade real da agenda. O fluxo de escolha e confirmação do novo horário ainda precisa ser implementado.
 
+## Expediente e antecedência de reserva
+
+- Segunda a sexta: 07:00 às 19:30.
+- Sábado: 08:00 às 19:00. Atendimento de segunda a sábado.
+- Intervalo de almoço informado: 12:00 às 13:00. Confirmar se também vale aos sábados.
+- Cliente pode agendar até 10 minutos antes do início.
+- Feriados, exceções, bloqueios manuais, intervalo entre serviços e limite de dias no futuro ainda precisam de definição.
+
+## Serviços e duração
+
+Preços ainda não informados. Combinações abaixo têm duração própria e não devem ser calculadas pela soma dos serviços individuais.
+
+| Serviço | Duração |
+|---|---|
+| Corte | 30 min |
+| Barba | 30 min |
+| Corte + barba | 50 min |
+| Sobrancelha na pinça, linha ou navalha | 20 min |
+| Pé do cabelo | 10 min |
+| Corte + barba + sobrancelha | 60 min |
+| Corte + selagem | 90 min |
+| Selagem | 50 min |
+| Depilação do nariz com cera | 20 min |
+| Pigmentação de cabelo ou barba | 30 min |
+| Pigmentação de cabelo + barba | 40 min |
+
+Confirmar como tratar combinações não listadas, se todas as técnicas de sobrancelha têm o mesmo preço e se existem intervalos de preparação/limpeza.
+
+## Confirmação pelo lembrete
+
+- Usuário solicitou oferecer **Confirmar atendimento** e **Remarcar** no lembrete de corte/barba.
+- Confirmar se essas opções também se aplicam aos demais serviços.
+- Definir o efeito da ausência de resposta. Não foi autorizado cancelar automaticamente um atendimento por falta de confirmação.
+- Reservas feitas entre 10 e 15 minutos antes não podem receber um lembrete 15 minutos antes da criação. Proposta a confirmar: enviar confirmação imediata da reserva, sem lembrete retroativo/duplicado; definir também o aviso ao barbeiro nesse caso.
+
+## Tolerância de atraso — regra ainda em elaboração
+
+- Intenção informada: tolerância depende do próximo atendimento; exemplos do usuário mencionam 5 minutos quando o próximo está a 30 minutos e 15 minutos quando está a cerca de uma hora. Falta definir o ponto de referência desses intervalos e o efeito sobre a duração do serviço.
+- Para não atrasar o cliente seguinte, uma proposta é limitar a tolerância à folga entre o término previsto do serviço e o próximo compromisso (ou almoço/fechamento), com teto de 15 minutos. Exemplo: corte às 14:00, duração 30 min, próximo às 14:30 não tem folga; próximo às 15:00 permite até 15 min com esse teto, se não houver outro bloqueio.
+- Essa proposta não está aprovada. Para permitir 5 min em agenda sem folga, é necessário aceitar atraso seguinte, reservar margem previamente ou combinar redução do atendimento; não assumir nenhuma dessas alternativas.
+- Definir o que acontece ao exceder a tolerância: intervenção humana, oferta de reagendamento ou outra regra. Não cancelar automaticamente sem decisão do cliente.
+
 ## Operação e atendimento — respostas do cliente em 07/12/2026
 
 - Usar o número atual da barbearia, já utilizado no WhatsApp Business.
@@ -41,13 +83,15 @@ Campos deixados em branco pelo usuário permanecem pendentes; não assumir regra
 
 | Assunto | Informação pendente |
 |---|---|
-| Expediente | Dias de trabalho, abertura/fechamento, almoço, folgas e exceções |
-| Antecedência de reserva | Quanto tempo antes o cliente pode marcar |
-| Serviços | Nomes, preços, duração e combinações como corte + barba |
+| Expediente | Almoço aos sábados, feriados, exceções, bloqueios e intervalo de preparação |
+| Antecedência de reserva | Limite de dias no futuro e passo de horários oferecidos |
+| Serviços | Preços, combinações adicionais e regras de duração/preparação |
 | Cancelamento | Prazo mínimo e liberação imediata ou não do horário para outra pessoa |
 | Mensagem de lembrete | Texto exato a ser enviado ao cliente |
 | Atendimento humano | Como a esposa/barbeiro assume uma conversa, pausa a automação e a reativa |
 | Alterações manuais | Como registrar na agenda as marcações feitas pessoalmente ou em conversa manual |
+| Confirmação | Serviços cobertos, ausência de resposta e reserva feita a menos de 15 min do início |
+| Atraso | Cálculo da tolerância, compromisso seguinte e ação após exceder o limite |
 
 ### Integração do número existente
 
@@ -63,6 +107,11 @@ Campos deixados em branco pelo usuário permanecem pendentes; não assumir regra
 - Manter a pausa entre toque e voz fixa, conforme a versão aprovada no Redmi. Não incluir ajuste de pausa.
 - O resultado sonoro também depende do volume do celular e da caixa Bluetooth.
 - Registrado em 07/12/2026 por solicitação do usuário como trabalho futuro; não implementar nesta etapa.
+
+## Atendimento de ligações por IA — implementação futura
+
+- Usuário solicitou registrar para o futuro a possibilidade de atender ligações e conversar com IA.
+- Canal de chamada, escopo e integração ainda não definidos. Fora da primeira implementação de agenda e WhatsApp.
 
 ## Estado atual
 
