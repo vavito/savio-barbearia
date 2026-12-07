@@ -197,4 +197,4 @@ Os cenários funcionais acima foram executados no Redmi e no acessório disponí
 
 - Usuário testou na caixa que ficará em uso e solicitou mais volume. Essa avaliação substitui a aprovação anterior quanto à suficiência do volume nesse acessório.
 - Clipe reprocessado a partir da fonte original com a mesma pausa maior e normalização dinâmica: -14,94 LUFS, pico verdadeiro -1,91 dBTP, aproximadamente 5,7 LU acima da revisão anterior. Detalhes em [voz dos anúncios](../announcement-voice.md).
-- `:app:assembleDebug :app:lintDebug` passou; APK atualizado instalado (`Success`) e aberto (`Status: ok`) no Redmi. Avaliação auditiva na caixa definitiva ainda pendente.
+- `:app:assembleDebug :app:lintDebug` passou; APK atualizado instalado (`Success`) e aberto (`Status: ok`) no Redmi. Usuário confirmou que o volume ficou suficiente na caixa definitiva. Não foi repetida a matriz remota com este clipe; ausência de distorção não foi confirmada separadamente.

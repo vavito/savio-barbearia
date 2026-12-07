@@ -27,7 +27,7 @@ A frase é um exemplo de lembrete. Nome do cliente, serviço e horário virão d
 - Após experimentar a caixa em que o sistema ficará conectado, o usuário pediu mais volume. A aprovação anterior não foi suficiente para esse acessório.
 - Refeito o áudio a partir da fonte original em `d18a6fe`, preservando a inserção de 1 segundo de silêncio em 1,7 s. Aplicado `loudnorm=I=-14:TP=-2:LRA=7`, com saída AAC mono/24 kHz a 128 kbit/s. A normalização dinâmica eleva o nível médio limitando os picos, em vez de apenas somar ganho e saturar.
 - Arquivo final medido: -14,94 LUFS integrados, pico verdadeiro -1,91 dBTP, duração 8,9 s. Versão anterior: -20,61 LUFS; aumento de aproximadamente 5,7 LU. Pausa e sincronização visual preservadas.
-- Botão e anúncio remoto usam o mesmo recurso atualizado. Avaliação auditiva na caixa definitiva ainda pendente; o volume do celular e da caixa também influencia o resultado.
+- Botão e anúncio remoto usam o mesmo recurso atualizado. Após instalar e testar no Redmi com a caixa definitiva, o usuário confirmou em 07/12/2026 que o volume ficou suficiente. O volume do celular e da caixa também influencia o resultado. Não foi repetida a matriz remota com esta revisão.
 
 ## Validação inicial no Redmi A5
 
