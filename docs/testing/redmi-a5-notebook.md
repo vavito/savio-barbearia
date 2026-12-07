@@ -65,7 +65,7 @@ Nenhum resultado funcional, consumo de bateria ou versão de Android foi registr
 - Usuário confirmou que acionou o botão **Anúncio com atraso** do app.
 - O anúncio local funcionou com a tela desligada, interrompeu a música e, ao terminar, a música voltou sozinha.
 - Evidência auditiva informada pelo usuário; não foram correlacionados `eventId`, tentativa ou logs deste teste local.
-- Não confirma entrega FCM em segundo plano ou sob bloqueio de tela, nem uso de Bluetooth. App de música e saída de áudio usados não foram identificados.
+- Não confirma entrega FCM em segundo plano ou sob bloqueio de tela. Posteriormente, usuário esclareceu que usou caixa Bluetooth nos testes anteriores; modelo da caixa e app de música não foram identificados.
 
 ### FCM com música e tela desligada — 07/12/2026
 
@@ -73,7 +73,7 @@ Nenhum resultado funcional, consumo de bateria ou versão de Android foi registr
 - Script `Send-FcmQueueProbe.ps1` enviou `redmi-screenoff-music-1fff6982`, aceito pelo Firebase. Android registrou recebimento e solicitação de reprodução às 15:31:00; log `playback_result` registrou `COMPLETED`, tentativa 1, às 15:31:11 (horários do aparelho).
 - Consulta ao Room confirmou o mesmo ID em `COMPLETED`, uma tentativa, sem erro.
 - Usuário confirmou que ouviu o anúncio remoto e que a música pausou e retomou sozinha ao terminar.
-- Validação cobre o envio pelo script FCM com tela desligada. Bloqueio por senha, Doze, Bluetooth e envio pela rota Spring Boot ainda não foram confirmados neste cenário.
+- Validação cobre o envio pelo script FCM com tela desligada e, conforme esclarecimento posterior do usuário, áudio pela caixa Bluetooth. Bloqueio por senha, Doze e envio pela rota Spring Boot não foram confirmados neste cenário.
 
 ### FCM após remoção dos recentes — 07/12/2026
 
@@ -110,3 +110,10 @@ Nenhum resultado funcional, consumo de bateria ou versão de Android foi registr
 - Evento `redmi-locked-20261207-01` aceito pelo Firebase via script e recebido no Android às 15:37:44 (horário do aparelho).
 - Room passou de `PLAYING`, tentativa 1, para `COMPLETED`, tentativa 1, sem erro. Após a conclusão, `showing=true` e `secure=true` continuavam ativos.
 - Usuário confirmou que ouviu o anúncio completo sem desbloquear o Redmi.
+
+### Caixa Bluetooth e desconexão durante a fala — 07/12/2026
+
+- Usuário esclareceu que os testes anteriores foram feitos com caixa Bluetooth, incluindo música, pausa para o anúncio e retomada automática. Modelo da caixa não informado; resultados se limitam ao acessório usado.
+- Enviado pelo script o evento `redmi-bt-disconnect-20261207-01`. Firebase aceitou; Room e log `playback_result` confirmaram `COMPLETED`, uma tentativa, sem erro (15:45:32 no log do aparelho).
+- Usuário desconectou a caixa durante o anúncio e confirmou que a fala continuou pelo alto-falante do Redmi.
+- Teste não incluiu reconexão da caixa durante a fala nem interrupção por chamada telefônica.
