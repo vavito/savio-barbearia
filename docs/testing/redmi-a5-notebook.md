@@ -117,3 +117,11 @@ Nenhum resultado funcional, consumo de bateria ou versão de Android foi registr
 - Enviado pelo script o evento `redmi-bt-disconnect-20261207-01`. Firebase aceitou; Room e log `playback_result` confirmaram `COMPLETED`, uma tentativa, sem erro (15:45:32 no log do aparelho).
 - Usuário desconectou a caixa durante o anúncio e confirmou que a fala continuou pelo alto-falante do Redmi.
 - Teste não incluiu reconexão da caixa durante a fala nem interrupção por chamada telefônica.
+
+### FCM sob Doze forçado — 07/12/2026
+
+- Usuário preparou tela desligada, internet ligada e USB conectado. Aplicados `dumpsys battery unplug` e `dumpsys deviceidle force-idle`; consulta `get deep` confirmou `IDLE` antes do envio.
+- Evento `redmi-doze-20261207-01` aceito pelo Firebase via script. Após 15 segundos, Room confirmou `COMPLETED`, uma tentativa, sem erro; log `playback_result` confirmou o mesmo ID às 15:47:04 (horário do aparelho).
+- Usuário confirmou que ouviu o anúncio completo durante o teste.
+- Ao final, executados `dumpsys deviceidle unforce` e `dumpsys battery reset` em bloco de limpeza. Consulta confirmou `ACTIVE`, USB alimentando e bateria de 97%, sem simulação mantida.
+- Resultado do ensaio de Doze forçado; não equivale a uma sessão prolongada de repouso natural nem mede consumo de bateria.
