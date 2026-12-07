@@ -125,3 +125,10 @@ Nenhum resultado funcional, consumo de bateria ou versão de Android foi registr
 - Usuário confirmou que ouviu o anúncio completo durante o teste.
 - Ao final, executados `dumpsys deviceidle unforce` e `dumpsys battery reset` em bloco de limpeza. Consulta confirmou `ACTIVE`, USB alimentando e bateria de 97%, sem simulação mantida.
 - Resultado do ensaio de Doze forçado; não equivale a uma sessão prolongada de repouso natural nem mede consumo de bateria.
+
+### Recuperação após force-stop — 07/12/2026
+
+- Criado via FCM o evento vencido `redmi-recovery-20261207-01`. Antes do force-stop, Room confirmou uma entrada `PENDING`, zero tentativas, sem erro; o evento vencido não solicita reprodução automática.
+- Executado `am force-stop br.com.saviobarbearia`; consulta confirmou `stopped=true`. Banco manteve a mesma entrada `PENDING`, zero tentativas.
+- App reaberto pela Activity, com `Status: ok`. Nova consulta confirmou a pendência preservada, ainda com zero tentativas.
+- Persistência após force-stop confirmada. Reinício do aparelho e envio do controle válido após reabertura ainda pendentes nesta etapa; não foi testada entrega enquanto o app estava em force-stop.
