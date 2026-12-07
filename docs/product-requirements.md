@@ -65,7 +65,8 @@ Confirmar como tratar combinações não listadas, se todas as técnicas de sobr
 - Somar à tolerância base a folga entre o término previsto e o próximo atendimento, com teto total de 20 minutos: `min(20, 5 + max(0, folgaEmMinutos))`.
 - Exemplo para corte de 30 minutos às 14:00: próximo cliente às 14:30 → 5 min; às 14:35 → 10 min; às 15:00 → 20 min. Usuário confirmou manter os 20 minutos, em vez do teto de 15 sugerido anteriormente.
 - A regra pode atrasar o atendimento seguinte em até 5 minutos; não implica reduzir automaticamente a duração do serviço ou deslocar todas as reservas da agenda.
-- Ainda definir tratamento quando não há próximo cliente, limites de almoço/fechamento e se a tolerância é fixada na reserva ou recalculada quando a agenda muda.
+- A tolerância automática deve respeitar almoço e fechamento: o serviço inteiro precisa terminar até o limite. Se o atraso ultrapassar esse limite, esposa/barbeiro decide se abre exceção; não autorizar automaticamente. Decisão aprovada pelo usuário em 07/12/2026 e prevalece sobre a tolerância base de 5 minutos.
+- Ainda definir tratamento quando não há próximo cliente e se a tolerância é fixada na reserva ou recalculada quando a agenda muda.
 - Ao ultrapassar a tolerância, avisar a esposa/barbeiro para decidir se ainda atende ou oferece reagendamento. Não cancelar automaticamente. Decisão aprovada pelo usuário em 07/12/2026; mecanismo para identificar chegada/atraso e canal do aviso humano ainda precisam ser definidos.
 
 ## Operação e atendimento — respostas do cliente em 07/12/2026
@@ -93,7 +94,7 @@ Campos deixados em branco pelo usuário permanecem pendentes; não assumir regra
 | Atendimento humano | Como a esposa/barbeiro assume uma conversa, pausa a automação e a reativa |
 | Alterações manuais | Como registrar na agenda as marcações feitas pessoalmente ou em conversa manual |
 | Confirmação | Serviços cobertos, ausência de resposta e reserva feita a menos de 15 min do início |
-| Atraso | Almoço/fechamento, ausência de próximo cliente, momento do cálculo, identificação de chegada/atraso e canal de aviso humano; base de 5 min, teto de 20 min e intervenção humana ao exceder já decididos |
+| Atraso | Ausência de próximo cliente, momento do cálculo, identificação de chegada/atraso e canal de aviso humano; base de 5 min, teto de 20 min, limites de almoço/fechamento e intervenção humana ao exceder já decididos |
 
 ### Integração do número existente
 
