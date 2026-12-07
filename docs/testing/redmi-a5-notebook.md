@@ -152,3 +152,37 @@ Nenhum resultado funcional, consumo de bateria ou versão de Android foi registr
 
 - Não executada, por decisão explícita do usuário em 07/12/2026. Não há conclusão sobre consumo de bateria ou estabilidade durante uma hora no Redmi.
 - Leituras pontuais com USB conectado e o ensaio de Doze não substituem essa avaliação.
+
+### Interrupção do anúncio remoto pela notificação — 07/12/2026
+
+- Evento `redmi-notification-stop-20261207-01` enviado pelo script e aceito pelo Firebase.
+- Usuário confirmou toque em **Interromper fala** durante o anúncio e parada imediata da fala.
+- Room confirmou `INTERRUPTED_UNCERTAIN`, tentativa 1, motivo `stopped by user`. Log confirmou o mesmo estado às 15:56:18 (horário do aparelho). Serviço `AnnouncementPlaybackService` não apareceu na consulta posterior de serviços ativos.
+- Interrupção intencional corretamente diferenciada de conclusão; não houve marcação indevida como `COMPLETED`.
+
+## Avaliação da sessão de 07/12/2026
+
+| Cenário | Resultado observado |
+|---|---|
+| Instalação, abertura e Firebase no Android 15/API 35 | Confirmados |
+| Mesmo clipe Cedar no botão e no evento remoto | Confirmado pelo usuário |
+| Música, caixa Bluetooth, pausa e retomada | Confirmados pelo usuário |
+| FCM com tela desligada e com bloqueio seguro | Concluído na primeira tentativa; usuário ouviu |
+| App removido dos recentes | Concluído na primeira tentativa; usuário ouviu |
+| Doze forçado | Concluído na primeira tentativa; modo de teste restaurado |
+| Duplicata de evento concluído | Uma entrada, uma tentativa, sem repetição auditiva |
+| Evento vencido e controle válido | Vencido sem tentativa; controle concluído |
+| Perda e retorno de rede dentro do TTL | Entrega após reconexão; concluído |
+| Force-stop e reinício com reabertura | Pendência preservada; controle posterior concluído |
+| Desconexão Bluetooth durante a fala | Continuação pelo alto-falante confirmada |
+| Backend Spring Boot → FCM → Room → áudio | HTTP 202 e mesmo ID concluído; usuário ouviu |
+| Interrupção pela notificação | Parada confirmada; resultado incerto intencional registrado |
+| Sessão prolongada e consumo de bateria | Não executada por decisão do usuário |
+
+Os cenários funcionais acima foram executados no Redmi e no acessório disponível, sem falha observada nesses ensaios. Não há validação de estabilidade prolongada, repouso natural por horas ou consumo de bateria. Force-stop exige reabertura; o teste de recuperação não promete entrega enquanto o app está parado. Entrega FCM e início de áudio continuam sujeitos ao Android e à conexão.
+
+### Próximas etapas de produto
+
+- Usar esta sessão como evidência da prova de conceito no aparelho de destino, mantendo as limitações registradas.
+- Implementar agenda real e programação dos lembretes de 15 minutos, com envio ao barbeiro e ao cliente pelo WhatsApp no mesmo horário previsto, conforme [requisitos do cliente](../product-requirements.md).
+- Implementar cancelamento e oferta de reagendamento com horários disponíveis reais. Esses fluxos não fazem parte do protótipo testado.
