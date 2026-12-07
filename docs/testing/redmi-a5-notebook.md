@@ -88,3 +88,10 @@ Nenhum resultado funcional, consumo de bateria ou versão de Android foi registr
 - Firebase aceitou o reenvio; diagnóstico persistido e log `fcm_received` às 15:33:29 indicaram `Evento duplicado; fila preservada.`.
 - Room manteve uma única entrada `COMPLETED`, tentativa 1, sem erro. Não houve nova tentativa de reprodução.
 - Usuário confirmou que o celular ficou silencioso, sem repetir o anúncio.
+
+### Expiração e controle válido — 07/12/2026
+
+- Enviado pelo script `redmi-expired-20261207-01` com `-Expired`. Firebase aceitou; diagnóstico Android indicou `Evento salvo com validade vencida; não será falado.`.
+- Depois enviado o controle válido `redmi-expired-control-20261207-01` para processar a fila.
+- Room confirmou o vencido em `EXPIRED`, zero tentativas, motivo `expired`; controle em `COMPLETED`, uma tentativa, sem erro. Log confirmou conclusão do controle às 15:34:37 (horário do aparelho).
+- Usuário confirmou que o primeiro envio ficou silencioso e apenas o controle válido tocou uma vez, completo.
