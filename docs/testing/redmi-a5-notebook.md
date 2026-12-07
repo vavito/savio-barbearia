@@ -103,3 +103,10 @@ Nenhum resultado funcional, consumo de bateria ou versão de Android foi registr
 - Usuário religou o Wi-Fi e confirmou que o anúncio tocou ao reconectar. Consulta posterior confirmou rede padrão ativa e diagnóstico com o mesmo evento, salvo e com reprodução solicitada.
 - Room confirmou `redmi-offline-20261207-01` em `COMPLETED`, uma tentativa, sem erro.
 - Resultado cobre a reconexão dentro do prazo de entrega deste teste; não valida indisponibilidade maior que o TTL, sincronização da agenda ou entrega imediata em qualquer condição.
+
+### FCM com bloqueio de tela ativo — 07/12/2026
+
+- Antes do envio, ADB confirmou bloqueio ativo (`deviceLocked=1`, `showing=true`, `secure=true`), tela em `Asleep` e rede padrão disponível. Dados pessoais do usuário do aparelho omitidos.
+- Evento `redmi-locked-20261207-01` aceito pelo Firebase via script e recebido no Android às 15:37:44 (horário do aparelho).
+- Room passou de `PLAYING`, tentativa 1, para `COMPLETED`, tentativa 1, sem erro. Após a conclusão, `showing=true` e `secure=true` continuavam ativos.
+- Usuário confirmou que ouviu o anúncio completo sem desbloquear o Redmi.
