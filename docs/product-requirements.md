@@ -59,11 +59,13 @@ Confirmar como tratar combinações não listadas, se todas as técnicas de sobr
 - Definir o efeito da ausência de resposta. Não foi autorizado cancelar automaticamente um atendimento por falta de confirmação.
 - Reservas feitas entre 10 e 15 minutos antes não podem receber um lembrete 15 minutos antes da criação. Proposta a confirmar: enviar confirmação imediata da reserva, sem lembrete retroativo/duplicado; definir também o aviso ao barbeiro nesse caso.
 
-## Tolerância de atraso — regra ainda em elaboração
+## Tolerância de atraso — decisão de 07/12/2026
 
-- Intenção informada: tolerância depende do próximo atendimento; exemplos do usuário mencionam 5 minutos quando o próximo está a 30 minutos e 15 minutos quando está a cerca de uma hora. Falta definir o ponto de referência desses intervalos e o efeito sobre a duração do serviço.
-- Para não atrasar o cliente seguinte, uma proposta é limitar a tolerância à folga entre o término previsto do serviço e o próximo compromisso (ou almoço/fechamento), com teto de 15 minutos. Exemplo: corte às 14:00, duração 30 min, próximo às 14:30 não tem folga; próximo às 15:00 permite até 15 min com esse teto, se não houver outro bloqueio.
-- Essa proposta não está aprovada. Para permitir 5 min em agenda sem folga, é necessário aceitar atraso seguinte, reservar margem previamente ou combinar redução do atendimento; não assumir nenhuma dessas alternativas.
+- Usuário decidiu permitir 5 minutos de atraso mesmo quando o próximo atendimento começa imediatamente após o término previsto, aceitando essa flexibilidade na operação.
+- Somar à tolerância base a folga entre o término previsto e o próximo atendimento, com teto total de 20 minutos: `min(20, 5 + max(0, folgaEmMinutos))`.
+- Exemplo para corte de 30 minutos às 14:00: próximo cliente às 14:30 → 5 min; às 14:35 → 10 min; às 15:00 → 20 min. Usuário confirmou manter os 20 minutos, em vez do teto de 15 sugerido anteriormente.
+- A regra pode atrasar o atendimento seguinte em até 5 minutos; não implica reduzir automaticamente a duração do serviço ou deslocar todas as reservas da agenda.
+- Ainda definir tratamento quando não há próximo cliente, limites de almoço/fechamento e se a tolerância é fixada na reserva ou recalculada quando a agenda muda.
 - Definir o que acontece ao exceder a tolerância: intervenção humana, oferta de reagendamento ou outra regra. Não cancelar automaticamente sem decisão do cliente.
 
 ## Operação e atendimento — respostas do cliente em 07/12/2026
@@ -91,7 +93,7 @@ Campos deixados em branco pelo usuário permanecem pendentes; não assumir regra
 | Atendimento humano | Como a esposa/barbeiro assume uma conversa, pausa a automação e a reativa |
 | Alterações manuais | Como registrar na agenda as marcações feitas pessoalmente ou em conversa manual |
 | Confirmação | Serviços cobertos, ausência de resposta e reserva feita a menos de 15 min do início |
-| Atraso | Cálculo da tolerância, compromisso seguinte e ação após exceder o limite |
+| Atraso | Almoço/fechamento, ausência de próximo cliente, momento do cálculo e ação após exceder o limite; base de 5 min e teto de 20 min já decididos |
 
 ### Integração do número existente
 
