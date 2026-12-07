@@ -191,4 +191,4 @@ Os cenários funcionais acima foram executados no Redmi e no acessório disponí
 
 - A pedido do usuário, clipe compartilhado do botão e do anúncio remoto recebeu ganho de 4 dB e mais 1 segundo de pausa entre toque e voz, para acomodar o fade-in relatado no Redmi. Detalhes e medidas em [voz dos anúncios](../announcement-voice.md).
 - Build `:app:assembleDebug :app:lintDebug` concluído com sucesso. APK atualizado instalado por ADB (`Success`) e Activity aberta (`Status: ok`).
-- Aprovação auditiva do novo volume/intervalo e conferência remota desta revisão ainda pendentes. Os resultados da matriz acima correspondem ao clipe anterior; não representam aprovação automática desta alteração.
+- Usuário aprovou de ouvido o novo volume/intervalo após testar no Redmi. Conferência remota desta revisão ainda não repetida. Os resultados da matriz acima correspondem ao clipe anterior; não representam repetição automática da matriz com esta alteração.

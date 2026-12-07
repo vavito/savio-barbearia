@@ -24,8 +24,17 @@ Quando o cliente cancelar o atendimento:
 
 Os horários apresentados devem vir da disponibilidade real da agenda. O fluxo de escolha e confirmação do novo horário ainda precisa ser implementado.
 
+## Ajuste de volume dos avisos — implementação futura
+
+- Incluir somente um controle de volume em **Avisos por voz**, com preferência salva no aparelho.
+- Aplicar o volume escolhido ao botão **Ouvir teste** e aos anúncios remotos.
+- Manter a pausa entre toque e voz fixa, conforme a versão aprovada no Redmi. Não incluir ajuste de pausa.
+- O resultado sonoro também depende do volume do celular e da caixa Bluetooth.
+- Registrado em 07/12/2026 por solicitação do usuário como trabalho futuro; não implementar nesta etapa.
+
 ## Estado atual
 
 - Android 15 e o clipe de teste foram confirmados no Redmi.
 - Lembretes de agenda em 15 minutos, envio ao cliente pelo WhatsApp e reagendamento com disponibilidade são requisitos para as próximas etapas, ainda não validados.
-- Usuário esclareceu que o teste com música e tela desligada foi local, pelo botão **Anúncio com atraso**, e confirmou a retomada automática da música ao término. Evidência registrada no [guia de testes do Redmi](testing/redmi-a5-notebook.md); a matriz remota permanece pendente.
+- Testes locais e remotos realizados no Redmi estão registrados no [guia de testes](testing/redmi-a5-notebook.md). Sessão prolongada de bateria não executada por decisão do usuário.
+- Usuário aprovou o aumento de volume e a pausa maior do clipe em 07/12/2026; controle de volume na interface continua como implementação futura.

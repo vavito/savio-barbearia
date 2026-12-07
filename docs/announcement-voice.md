@@ -19,7 +19,7 @@ A frase é um exemplo de lembrete. Nome do cliente, serviço e horário virão d
 - Usuário solicitou aviso mais alto e intervalo maior entre o toque e a voz, relatando fade-in no som do Redmi.
 - Aplicado ganho de 4 dB ao clipe compartilhado `cedar_preview.m4a` e inserido um segundo de silêncio na posição 1,7 segundo, dentro da pausa existente. O toque inteiro e o ritmo da fala foram preservados. Botão e anúncio remoto continuam usando esse mesmo recurso.
 - Pico decodificado medido por FFmpeg passou de -6,2 dBFS para -2,2 dBFS, sem saturação digital detectada. A nova duração é aproximadamente 8,9 segundos; voz começa em cerca de 2,88 segundos. Destaque visual da fala ajustado de 1850 para 2850 ms em `MotionTokens`.
-- Reprodução no Redmi ainda precisa de aprovação auditiva para esta revisão. O ajuste busca acomodar o fade-in relatado; a análise do arquivo não comprova o comportamento de volume no aparelho.
+- Usuário aprovou de ouvido a revisão no Redmi em 07/12/2026 após instalação e uso do botão de teste. A conferência remota da nova revisão ainda não foi repetida. Ajuste de volume na interface fica como [implementação futura](product-requirements.md), mantendo a pausa fixa.
 - Fonte anterior recuperável pelo Git em `d18a6fe:android/app/src/debug/res/raw/cedar_preview.m4a`. Processamento: dividir em 1,7 s, inserir silêncio mono/24 kHz de 1 s, concatenar e aplicar `volume=4dB`; saída AAC mono/24 kHz a 128 kbit/s. Evitar reaplicar ganho sobre a versão já processada.
 
 ## Pendente para o teste no Redmi A5
