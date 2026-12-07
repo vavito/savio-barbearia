@@ -139,3 +139,16 @@ Nenhum resultado funcional, consumo de bateria ou versão de Android foi registr
 - Evento válido `redmi-recovery-control-20261207-01` aceito pelo Firebase via script após a reabertura.
 - Ao processar a fila, a pendência vencida passou a `EXPIRED`, zero tentativas, motivo `expired`; controle passou a `COMPLETED`, uma tentativa, sem erro. Log confirmou conclusão do controle às 15:52:03 (horário do aparelho).
 - Usuário confirmou que ouviu o controle completo. Persistência e retomada após reinício com reabertura confirmadas; não implica recebimento automático antes do primeiro desbloqueio ou sem reabrir o app.
+
+### Fluxo completo pelo Spring Boot — 07/12/2026
+
+- Backend executado localmente em `127.0.0.1:18080`, Java 21, credencial Firebase carregada pelo ambiente e chave de teste temporária fora do Git. Saúde retornou `UP`.
+- Cadastro da instalação do Redmi pela rota protegida retornou HTTP 200, sem expor o FID.
+- Envio pela rota `POST /api/test/devices/{deviceId}/announcements` retornou HTTP 202 para `0cd87918-55ec-457d-aa06-0b2e5c662643`. Logs do backend registraram tentativa e aceite pelo Firebase com o mesmo ID.
+- Room confirmou esse evento em `COMPLETED`, uma tentativa, sem erro. Usuário confirmou que ouviu o anúncio completo, correlacionando aceite do backend e conclusão no Android.
+- Servidor de teste encerrado e chave temporária removida após a conferência.
+
+### Sessão prolongada e bateria
+
+- Não executada, por decisão explícita do usuário em 07/12/2026. Não há conclusão sobre consumo de bateria ou estabilidade durante uma hora no Redmi.
+- Leituras pontuais com USB conectado e o ensaio de Doze não substituem essa avaliação.
