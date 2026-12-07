@@ -74,3 +74,10 @@ Nenhum resultado funcional, consumo de bateria ou versão de Android foi registr
 - Consulta ao Room confirmou o mesmo ID em `COMPLETED`, uma tentativa, sem erro.
 - Usuário confirmou que ouviu o anúncio remoto e que a música pausou e retomou sozinha ao terminar.
 - Validação cobre o envio pelo script FCM com tela desligada. Bloqueio por senha, Doze, Bluetooth e envio pela rota Spring Boot ainda não foram confirmados neste cenário.
+
+### FCM após remoção dos recentes — 07/12/2026
+
+- Usuário removeu o app dos recentes. Antes do envio, a consulta de recentes não mostrou o pacote e o estado do aplicativo permaneceu `stopped=false`, sem force-stop.
+- Evento `redmi-removed-recents-20261207-01` aceito pelo Firebase via script. Consulta inicial ao Room mostrou `PLAYING`, tentativa 1; consulta posterior confirmou `COMPLETED`, tentativa 1, sem erro.
+- Log `playback_result` confirmou o mesmo ID em `COMPLETED` às 15:32:42 (horário do aparelho).
+- Usuário confirmou que ouviu o anúncio completo. Resultado específico para remoção dos recentes; não valida force-stop ou reinício.
