@@ -186,3 +186,9 @@ Os cenários funcionais acima foram executados no Redmi e no acessório disponí
 - Usar esta sessão como evidência da prova de conceito no aparelho de destino, mantendo as limitações registradas.
 - Implementar agenda real e programação dos lembretes de 15 minutos, com envio ao barbeiro e ao cliente pelo WhatsApp no mesmo horário previsto, conforme [requisitos do cliente](../product-requirements.md).
 - Implementar cancelamento e oferta de reagendamento com horários disponíveis reais. Esses fluxos não fazem parte do protótipo testado.
+
+## Revisão do áudio após a matriz — 07/12/2026
+
+- A pedido do usuário, clipe compartilhado do botão e do anúncio remoto recebeu ganho de 4 dB e mais 1 segundo de pausa entre toque e voz, para acomodar o fade-in relatado no Redmi. Detalhes e medidas em [voz dos anúncios](../announcement-voice.md).
+- Build `:app:assembleDebug :app:lintDebug` concluído com sucesso. APK atualizado instalado por ADB (`Success`) e Activity aberta (`Status: ok`).
+- Aprovação auditiva do novo volume/intervalo e conferência remota desta revisão ainda pendentes. Os resultados da matriz acima correspondem ao clipe anterior; não representam aprovação automática desta alteração.

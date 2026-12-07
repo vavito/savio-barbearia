@@ -19,7 +19,7 @@ object MotionTokens {
     const val VoiceNoteScale = 1.15f
     // Cue offsets for the approved bundled Cedar preview.
     val CedarNotePositions = listOf(0, 300, 700)
-    const val CedarSpeechPosition = 1850
+    const val CedarSpeechPosition = 2850
 
     val Standard = CubicBezierEasing(0.2f, 0f, 0f, 1f)
     val Enter = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)

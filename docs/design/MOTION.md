@@ -101,6 +101,8 @@ L1 contém 3 itens em A seguir e 4 na Agenda: atrasos atuais 0/40/80 ms e 0/40/8
 
 ## 5. Prévia de voz — V1
 
+Atualização no aplicativo em 07/12/2026, solicitada pelo usuário após o teste no Redmi: a pausa de áudio entre toque e voz foi ampliada em 1 segundo. `MotionTokens.CedarSpeechPosition` passa de 1850 para 2850 ms para manter o destaque do texto sincronizado com o recurso de áudio. Tempos de fade e posições das notas permanecem iguais. A tabela abaixo documenta a referência visual original; o arquivo Figma não foi alterado nesta revisão de áudio. Aprovação auditiva da nova versão ainda pendente.
+
 | **ID** | **Elemento** | **Gatilho** | **Propriedades** | **Duração** | **Curva** | **Atraso** | **Movimento reduzido** |
 |---|---|---|---|---|---|---|---|
 | V1a | Ícone de Ouvir teste | Iniciar teste | Cross-fade ▶ → ⏸ | 100 ms | Padrão | 0 ms após soltar | Mesmo cross-fade |

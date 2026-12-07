@@ -8,11 +8,19 @@ Frase de referência aprovada:
 
 > Faala jogador. Seu próximo cliente é o Pedro. O corte está marcado para as duas e meia da tarde.
 
-Para a prévia, usar o toque inteiro, seguido de 0,4 segundo de silêncio e da fala da Cedar. O MP3 original está em `android/app/src/debug/res/raw/cedar_preview_chime.mp3`. O toque dura cerca de 2 segundos e foi publicado por eqylizer sob CC0. [Three-Note Doorbell or Notification](https://freesound.org/people/eqylizer/sounds/624599/)
+Para a prévia, usar o toque inteiro, seguido de aproximadamente 1,4 segundo de pausa e da fala da Cedar (ajuste solicitado em 07/12/2026; antes eram 0,4 segundo). O MP3 original está em `android/app/src/debug/res/raw/cedar_preview_chime.mp3`. O toque dura cerca de 2 segundos e foi publicado por eqylizer sob CC0. [Three-Note Doorbell or Notification](https://freesound.org/people/eqylizer/sounds/624599/)
 
 A prévia foi aprovada de ouvido no Galaxy A30s em 29/11/2026. O clipe aprovado está em `android/app/src/debug/res/raw/cedar_preview.m4a`. Ele usa a saudação “Faala jogador!” com alongamento leve e uma pausa de cerca de 0,3 segundo antes do restante da fala. Use esse clipe como referência de ritmo e timbre.
 
 A frase é um exemplo de lembrete. Nome do cliente, serviço e horário virão da agenda. Marcações e cancelamentos terão frases próprias.
+
+## Ajuste de volume e pausa — 07/12/2026
+
+- Usuário solicitou aviso mais alto e intervalo maior entre o toque e a voz, relatando fade-in no som do Redmi.
+- Aplicado ganho de 4 dB ao clipe compartilhado `cedar_preview.m4a` e inserido um segundo de silêncio na posição 1,7 segundo, dentro da pausa existente. O toque inteiro e o ritmo da fala foram preservados. Botão e anúncio remoto continuam usando esse mesmo recurso.
+- Pico decodificado medido por FFmpeg passou de -6,2 dBFS para -2,2 dBFS, sem saturação digital detectada. A nova duração é aproximadamente 8,9 segundos; voz começa em cerca de 2,88 segundos. Destaque visual da fala ajustado de 1850 para 2850 ms em `MotionTokens`.
+- Reprodução no Redmi ainda precisa de aprovação auditiva para esta revisão. O ajuste busca acomodar o fade-in relatado; a análise do arquivo não comprova o comportamento de volume no aparelho.
+- Fonte anterior recuperável pelo Git em `d18a6fe:android/app/src/debug/res/raw/cedar_preview.m4a`. Processamento: dividir em 1,7 s, inserir silêncio mono/24 kHz de 1 s, concatenar e aplicar `volume=4dB`; saída AAC mono/24 kHz a 128 kbit/s. Evitar reaplicar ganho sobre a versão já processada.
 
 ## Pendente para o teste no Redmi A5
 
