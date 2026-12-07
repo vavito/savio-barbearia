@@ -48,3 +48,14 @@ Leia `AGENTS.md`, [plano remoto](../remote-implementation-plan.md), [voz dos an�
 4. Repetir a matriz funcional da issue #1, incluindo parar o clipe, perda de foco, mídia/Bluetooth, duplicatas e expiração. Registrar `eventId`, estado final e resultado auditivo separadamente.
 
 Nenhum resultado funcional, consumo de bateria ou versão de Android foi registrado para o Redmi nesta preparação.
+
+## Primeira instalação no Redmi — 07/12/2026
+
+- Aparelho identificado por ADB: Xiaomi `25028RN03L` (Redmi A5), Android 15/API 35, patch de segurança 2026-10-01. Número de série omitido.
+- Depuração USB autorizada pelo usuário. `adb install -r` retornou `Success`; abertura de `br.com.saviobarbearia/.app.MainActivity` retornou `Status: ok`.
+- Registro Firebase disponível no armazenamento privado do app, sem expor FID.
+- Evento `redmi-initial-7c5beda0` enviado por `Send-FcmQueueProbe.ps1` e aceito pelo Firebase. Log do Android confirmou `fcm_received` e solicitação de reprodução.
+- Cópia local do banco Room consultada: evento em `COMPLETED`, uma tentativa e `lastError` nulo. Isso confirma o estado técnico persistido; confirmação auditiva e comparação com o botão ainda pendentes.
+- Permissão `POST_NOTIFICATIONS` ainda negada na consulta inicial. Usuário orientado a conceder pelo aparelho; confirmar antes da matriz de notificações.
+- Bateria observada: 93%, conectado e carregando por USB. Não constitui medição de consumo.
+- Este primeiro envio usou o script FCM; o fluxo pela rota Spring Boot ainda não foi repetido no Redmi. Segundo plano, bloqueio, Doze, Bluetooth, duplicatas, expiração, rede e recuperação permanecem pendentes.
