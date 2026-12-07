@@ -55,7 +55,7 @@ Nenhum resultado funcional, consumo de bateria ou versão de Android foi registr
 - Depuração USB autorizada pelo usuário. `adb install -r` retornou `Success`; abertura de `br.com.saviobarbearia/.app.MainActivity` retornou `Status: ok`.
 - Registro Firebase disponível no armazenamento privado do app, sem expor FID.
 - Evento `redmi-initial-7c5beda0` enviado por `Send-FcmQueueProbe.ps1` e aceito pelo Firebase. Log do Android confirmou `fcm_received` e solicitação de reprodução.
-- Cópia local do banco Room consultada: evento em `COMPLETED`, uma tentativa e `lastError` nulo. Isso confirma o estado técnico persistido; confirmação auditiva e comparação com o botão ainda pendentes.
-- Permissão `POST_NOTIFICATIONS` ainda negada na consulta inicial. Usuário orientado a conceder pelo aparelho; confirmar antes da matriz de notificações.
+- Cópia local do banco Room consultada: evento em `COMPLETED`, uma tentativa e `lastError` nulo. Usuário confirmou que ouviu o anúncio remoto, que o botão tocou o mesmo áudio e que conseguiu interromper a prévia. A interrupção do evento remoto pela notificação ainda precisa de teste próprio.
+- Permissão `POST_NOTIFICATIONS` inicialmente negada; após ação do usuário, nova consulta ADB confirmou `granted=true` com `USER_SET`.
 - Bateria observada: 93%, conectado e carregando por USB. Não constitui medição de consumo.
 - Este primeiro envio usou o script FCM; o fluxo pela rota Spring Boot ainda não foi repetido no Redmi. Segundo plano, bloqueio, Doze, Bluetooth, duplicatas, expiração, rede e recuperação permanecem pendentes.

@@ -16,7 +16,9 @@ A frase é um exemplo de lembrete. Nome do cliente, serviço e horário virão d
 
 ## Pendente para o teste no Redmi A5
 
-- [ ] Validar no aparelho a implementação do aviso remoto com o mesmo clipe aprovado do botão **Ouvir Cedar**, com o toque de três notas, a pausa e a fala.
-- [ ] Confirmar no Redmi A5 que o botão e o aviso remoto tocam o mesmo áudio.
+- [x] Validar no aparelho a implementação do aviso remoto com o mesmo clipe aprovado do botão **Ouvir Cedar**, com o toque de três notas, a pausa e a fala.
+- [x] Confirmar no Redmi A5 que o botão e o aviso remoto tocam o mesmo áudio.
 
-Implementação preparada em 02/12/2026: o backend e `Send-FcmQueueProbe.ps1` enviam a frase de referência acima. Na variante debug, o serviço reconhece essa frase exata e reproduz o recurso `cedar_preview`, usado também pelo botão, sem inicializar o TTS. Outros textos e a variante release continuam usando TTS. A fila registra conclusão no callback do player; parar ou perder foco de áudio registra interrupção. Não há geração de áudio dinâmico nem necessidade de chave OpenAI neste teste. Os checks permanecem abertos até a validação real.
+Implementação preparada em 02/12/2026: o backend e `Send-FcmQueueProbe.ps1` enviam a frase de referência acima. Na variante debug, o serviço reconhece essa frase exata e reproduz o recurso `cedar_preview`, usado também pelo botão, sem inicializar o TTS. Outros textos e a variante release continuam usando TTS. A fila registra conclusão no callback do player; parar ou perder foco de áudio registra interrupção. Não há geração de áudio dinâmico nem necessidade de chave OpenAI neste teste.
+
+Validação no Redmi em 07/12/2026: evento `redmi-initial-7c5beda0` recebido e persistido como `COMPLETED` na primeira tentativa. Usuário confirmou que ouviu, que o áudio foi igual ao botão e que conseguiu interromper a prévia. Música, Bluetooth e interrupção do anúncio remoto ainda dependem da matriz específica.
