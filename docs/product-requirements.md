@@ -66,7 +66,14 @@ Confirmar como tratar combinações não listadas, se todas as técnicas de sobr
 - Não cancelar, prometer atendimento, autorizar encaixe ou deslocar os demais agendamentos automaticamente por causa do atraso.
 - A revisão substitui a proposta anterior de base de 5 minutos, teto de 20 minutos e cálculo de tolerância conforme a folga. Não implementar esse cálculo nem gatilhos automáticos baseados nesses limites nesta etapa.
 - A disponibilidade oferecida para novas reservas continua respeitando duração dos serviços, almoço, fechamento e ausência de sobreposição. Exceções operacionais por atraso ficam com o barbeiro.
-- Definir como o barbeiro registra no sistema o atendimento realizado, a mudança de horário ou outra decisão manual para manter a agenda coerente.
+- Barbeiro ou esposa podem registrar mudanças de horário manualmente pelo app, conforme controle de agenda aprovado abaixo. Registro de chegada/conclusão do atendimento ainda não foi definido.
+
+## Controle manual da agenda pelo app — aprovado em 07/12/2026
+
+- Barbeiro e esposa poderão criar, remarcar e cancelar atendimentos diretamente pelo app.
+- Marcações presenciais, feitas em conversa manual ou decorrentes de encaixes devem ser registradas nessa mesma agenda.
+- As alterações devem refletir na disponibilidade oferecida pelo WhatsApp. App e automação devem usar a mesma agenda, evitando oferecer intervalos já ocupados.
+- A aprovação define o requisito; não implementa essas operações nesta etapa. Acesso da esposa ao app, permissões para exceções e tratamento quando o aparelho estiver sem internet ainda precisam de definição.
 
 ## Operação e atendimento — respostas do cliente em 07/12/2026
 
@@ -91,9 +98,9 @@ Campos deixados em branco pelo usuário permanecem pendentes; não assumir regra
 | Cancelamento | Prazo mínimo e liberação imediata ou não do horário para outra pessoa |
 | Mensagem de lembrete | Texto exato a ser enviado ao cliente |
 | Atendimento humano | Como a esposa/barbeiro assume uma conversa, pausa a automação e a reativa |
-| Alterações manuais | Como registrar na agenda as marcações feitas pessoalmente ou em conversa manual |
+| Alterações manuais | Acesso da esposa ao app, permissões para exceções e operação sem internet; criação, remarcação e cancelamento pelo app já aprovados |
 | Confirmação | Serviços cobertos, ausência de resposta e reserva feita a menos de 15 min do início |
-| Atraso e encaixe | Como registrar a decisão manual do barbeiro na agenda; não exibir tolerância nem calcular autorização automática por atraso |
+| Atraso e encaixe | Registro de chegada/conclusão e permissões para exceções; mudanças de horário pelo app aprovadas, sem exibir tolerância ou calcular autorização automática por atraso |
 
 ### Integração do número existente
 
