@@ -28,4 +28,4 @@ Os horários apresentados devem vir da disponibilidade real da agenda. O fluxo d
 
 - Android 15 e o clipe de teste foram confirmados no Redmi.
 - Lembretes de agenda em 15 minutos, envio ao cliente pelo WhatsApp e reagendamento com disponibilidade são requisitos para as próximas etapas, ainda não validados.
-- A confirmação anterior de música e tela desligada não foi classificada como teste remoto ou local: falta esclarecer se foi usado o botão de anúncio com atraso e se a música retomou sozinha.
+- Usuário esclareceu que o teste com música e tela desligada foi local, pelo botão **Anúncio com atraso**, e confirmou a retomada automática da música ao término. Evidência registrada no [guia de testes do Redmi](testing/redmi-a5-notebook.md); a matriz remota permanece pendente.

@@ -59,3 +59,10 @@ Nenhum resultado funcional, consumo de bateria ou versão de Android foi registr
 - Permissão `POST_NOTIFICATIONS` inicialmente negada; após ação do usuário, nova consulta ADB confirmou `granted=true` com `USER_SET`.
 - Bateria observada: 93%, conectado e carregando por USB. Não constitui medição de consumo.
 - Este primeiro envio usou o script FCM; o fluxo pela rota Spring Boot ainda não foi repetido no Redmi. Segundo plano, bloqueio, Doze, Bluetooth, duplicatas, expiração, rede e recuperação permanecem pendentes.
+
+### Teste local com música e tela desligada — confirmação do usuário
+
+- Usuário confirmou que acionou o botão **Anúncio com atraso** do app.
+- O anúncio local funcionou com a tela desligada, interrompeu a música e, ao terminar, a música voltou sozinha.
+- Evidência auditiva informada pelo usuário; não foram correlacionados `eventId`, tentativa ou logs deste teste local.
+- Não confirma entrega FCM em segundo plano ou sob bloqueio de tela, nem uso de Bluetooth. App de música e saída de áudio usados não foram identificados.
