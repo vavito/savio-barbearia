@@ -37,3 +37,11 @@ A frase é um exemplo de lembrete. Nome do cliente, serviço e horário virão d
 Implementação preparada em 02/12/2026: o backend e `Send-FcmQueueProbe.ps1` enviam a frase de referência acima. Na variante debug, o serviço reconhece essa frase exata e reproduz o recurso `cedar_preview`, usado também pelo botão, sem inicializar o TTS. Outros textos e a variante release continuam usando TTS. A fila registra conclusão no callback do player; parar ou perder foco de áudio registra interrupção. Não há geração de áudio dinâmico nem necessidade de chave OpenAI neste teste.
 
 Validação no Redmi em 07/12/2026: evento `redmi-initial-7c5beda0` recebido e persistido como `COMPLETED` na primeira tentativa. Usuário confirmou que ouviu, que o áudio foi igual ao botão e que conseguiu interromper a prévia. Música, Bluetooth e interrupção do anúncio remoto ainda dependem da matriz específica.
+
+## Troca para voz masculina
+
+Requisito futuro: substituir a voz atual dos avisos por uma voz masculina em português brasileiro.
+
+- [ ] Ouvir amostras e aprovar a voz antes de substituir o áudio atual.
+- [ ] Aplicar a mesma voz ao botão **Ouvir teste** e aos anúncios remotos recebidos pelo Firebase, mantendo o toque e a pausa aprovados.
+- [ ] Validar os dois caminhos no Redmi A5 com a caixa Bluetooth da barbearia, conferindo clareza e volume da fala.
