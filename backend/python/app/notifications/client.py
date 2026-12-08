@@ -33,7 +33,7 @@ class FcmClient:
                     except ValueError:
                         self._app = firebase_admin.initialize_app(
                             credential=credentials.ApplicationDefault(),
-                            options={"projectId": self._project_id},
+                            options={"projectId": self._project_id, "httpTimeout": 10},
                             name=self._app_name,
                         )
         return self._app

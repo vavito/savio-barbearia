@@ -1,8 +1,9 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request, status
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 
 from app.devices.controller import router as devices_router
 from app.events.controller import router as events_router
-from app.notifications.controller import router as notifications_router
 
 app = FastAPI(
     title="Sávio Barbearia",
@@ -16,6 +17,13 @@ async def health() -> dict[str, str]:
     return {"status": "UP"}
 
 
+@app.exception_handler(RequestValidationError)
+async def invalid_request(_: Request, __: RequestValidationError) -> JSONResponse:
+    return JSONResponse(
+        status_code=status.HTTP_400_BAD_REQUEST,
+        content={"detail": "Requisição inválida"},
+    )
+
+
 app.include_router(devices_router)
 app.include_router(events_router)
-app.include_router(notifications_router)
