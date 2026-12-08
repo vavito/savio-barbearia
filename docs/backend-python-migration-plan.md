@@ -1,0 +1,41 @@
+# Plano de migração do backend para Python e FastAPI
+
+Objetivo: substituir o protótipo Java/Spring Boot por um backend Python/FastAPI, preservando o fluxo de registro do aparelho e envio de anúncio FCM que funcionou no Redmi A5. A agenda real e o bot do WhatsApp entram em entregas posteriores.
+
+Marcar cada check após a validação e registrar o resultado observado. Usar o [README do backend](../backend/README.md), o [contrato FCM](fcm-event-contract.md) e o [registro do Redmi](testing/redmi-a5-notebook.md) como referência.
+
+## 1. Preparar a base Python
+
+- [x] Conferir as rotas, respostas, configurações e comportamento do Java que servem de referência. Manter o backend Java disponível durante a comparação.
+- [x] Criar a aplicação FastAPI com dependências declaradas e módulos `devices`, `events` e `notifications`. Dentro de cada módulo, separar rotas, DTOs, serviços, domínio e repositório conforme a necessidade.
+
+**Validação concluída:** dependências instaladas em um ambiente virtual limpo com Python 3.15.0, FastAPI 0.165.2 e Uvicorn 0.56.0. O servidor iniciou pelo PowerShell em `127.0.0.1:8080`; `GET /actuator/health` retornou HTTP 200 com `{"status":"UP"}`. O backend Java permanece disponível para comparação.
+
+## 2. Migrar o cadastro de aparelhos
+
+- [x] Reproduzir `PUT /api/test/devices/{deviceId}` com a chave de teste no cabeçalho, validação do FID e cadastro em memória. Reutilizar o UUID para atualizar o FID.
+- [x] Preservar os campos de resposta e os códigos de erro do contrato existente, incluindo chave ausente ou incorreta, chave do servidor sem configuração e FID inválido.
+
+**Validação concluída:** a rota respondeu com `deviceId` e `updatedAt`; uma segunda chamada com o mesmo UUID atualizou o FID existente. Foram conferidos `400` para FID inválido, `401` para chave ausente/incorreta e `503` quando a chave do servidor não está configurada. O FID e a chave não aparecem na resposta ou nos logs.
+
+## 3. Migrar o envio de anúncios pelo Firebase
+
+- [x] Reproduzir `POST /api/test/devices/{deviceId}/announcements` e o payload de dados `announcement.v1`, mantendo destino por FID, prioridade, prazos de validade e a frase de teste reconhecida pelo APK.
+- [x] Carregar as credenciais Firebase pelo ambiente. O Firebase Admin Python oferece envio por FID, então a implementação usa o SDK.
+- [x] Preservar os códigos de resposta e os logs de tentativa, aceite e falha, com correlação por `eventId`.
+
+**Validação local concluída:** com um cliente FCM simulado, a rota retornou HTTP 202 com `eventId` e `fcmMessageId`. O payload preservou `announcement.v1`, texto, destino FID, prioridade alta, TTL FCM de 120 segundos e validade de 30 minutos. Aparelho desconhecido retornou 404, credenciais indisponíveis 503 e falha FCM 502. Logs correlacionam envio e falha por `eventId`, sem FID ou credencial. O envio real pelo Firebase será validado no Redmi na etapa 4.
+
+## 4. Validar com o APK atual no Redmi A5
+
+- [ ] Rodar o backend Python com a configuração Firebase de teste no notebook. Registrar o Redmi e enviar pela rota Python sem recompilar o APK.
+- [ ] Repetir três cenários do piloto: app aberto, tela bloqueada e app removido dos recentes. Usar a caixa Bluetooth com música em um deles para conferir pausa e retomada.
+
+**Validação:** para cada envio, correlacionar aceite do Firebase, recebimento no Android e estado `COMPLETED` no Room pelo mesmo `eventId`. Confirmar de ouvido o toque e a voz Cedar. Se a entrega atrasar ou ficar pendente, registrar o cenário e o estado observado antes de considerar o check aprovado.
+
+## 5. Tornar Python o backend padrão
+
+- [ ] Depois do aceite no Redmi, retirar o backend Java da árvore ativa e atualizar o README, o guia do notebook, o documento de arquitetura e o `AGENTS.md`.
+- [ ] Documentar instalação, configuração local, execução e envio de teste pelo FastAPI. Manter credenciais fora do Git.
+
+**Validação:** em um clone limpo, seguir o novo README, iniciar o backend e repetir as chamadas de saúde, cadastro e envio. Registrar o commit da migração e os resultados do Redmi no guia de testes.
