@@ -5,6 +5,7 @@ google-services.json
 .env.*
 !.env.example
 **/serviceAccountKey.json
+**/firebase-admin*.json
 **/*firebase-adminsdk*.json
 .gradle/
 .kotlin/
