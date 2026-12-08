@@ -28,6 +28,8 @@ Marcar cada check após a validação e registrar o resultado observado. Usar o 
 
 ## 4. Validar com o APK atual no Redmi A5
 
+Revisão antes do teste no Redmi. A API respondeu com 400 para corpo ou UUID inválido, sem ecoar o conteúdo da requisição. A validação local capturou a mensagem serializada pelo Firebase Admin com FID, prioridade alta e TTL de 120 segundos. Também confirmou os logs de tentativa, aceite e falha e os retornos 503 para falha de credencial e 502 para falha de envio simulada. A chamada de rede foi simulada.
+
 - [ ] Rodar o backend Python com a configuração Firebase de teste no notebook. Registrar o Redmi e enviar pela rota Python sem recompilar o APK.
 - [ ] Repetir três cenários do piloto: app aberto, tela bloqueada e app removido dos recentes. Usar a caixa Bluetooth com música em um deles para conferir pausa e retomada.
 
