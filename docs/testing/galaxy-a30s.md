@@ -164,5 +164,6 @@ Usar este aparelho para os testes iniciais de compatibilidade. Registrar aqui a 
 
 - FastAPI iniciado localmente no notebook com a credencial Firebase de teste carregada pelo ambiente; credencial e FID não foram exibidos nem enviados ao Git.
 - Cadastro do Galaxy pela rota Python retornou HTTP 200; envio de `announcement.v1` retornou HTTP 202 e foi aceito pelo Firebase.
-- O log do Android recebeu o mesmo `eventId` e solicitou a reprodução. O Room confirmou esse evento como `COMPLETED`, uma tentativa; o log de reprodução também registrou `COMPLETED`.
-- O usuário ainda precisa confirmar que ouviu o toque e a voz Cedar. Este envio confirma o fluxo técnico no Galaxy A30s com Android 11; os cenários de tela bloqueada, app removido dos recentes e Bluetooth ainda precisam ser repetidos com o backend Python.
+- O APK debug atualizado foi instalado por cima, preservando os dados. No evento `05893bbe-c00d-47f1-8fed-5172a5571b40`, o Android registrou `playback_source=cedar_clip`, recebeu o mesmo `eventId` e concluiu a reprodução; Room confirmou `COMPLETED`, uma tentativa.
+- Durante a reprodução, o SystemUI pediu foco transitório com ducking. O serviço passou a deixar esse tipo de foco continuar sem cancelar o clipe. O usuário confirmou de ouvido a voz Cedar.
+- Este envio confirma o fluxo Python/FCM/Cedar no Galaxy A30s com Android 11. Tela bloqueada, app removido dos recentes e Bluetooth ainda precisam ser repetidos com o backend Python.
