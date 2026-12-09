@@ -179,8 +179,10 @@ class AnnouncementPlaybackService : Service() {
 
     private suspend fun speak(event: AnnouncementEvent): SpeechResult {
         if (BuildConfig.DEBUG && event.text == CEDAR_TEST_TEXT) {
+            Log.i(TAG, "playback_source=cedar_clip eventId=${event.eventId}")
             return playCedarClip()
         }
+        Log.i(TAG, "playback_source=android_tts eventId=${event.eventId}")
         if (!ensureSpeechEngine()) {
             return SpeechResult.failed(TextToSpeech.ERROR, "TTS engine unavailable")
         }
@@ -367,6 +369,11 @@ class AnnouncementPlaybackService : Service() {
 
     private fun handleAudioFocusChange(focusChange: Int) {
         if (focusChange == AudioManager.AUDIOFOCUS_GAIN || activeEventId == null) return
+
+        if (focusChange == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK) {
+            Log.i(TAG, "Audio focus ducked while playing $activeEventId")
+            return
+        }
 
         val eventId = activeEventId ?: return
         releaseClip()
