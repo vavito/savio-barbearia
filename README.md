@@ -1,9 +1,10 @@
 # Sávio Barbearia
 
-Projeto em planejamento para aplicativo Android de agendamentos com avisos por voz.
+Aplicativo Android de agendamentos com avisos por voz e backend Python com FastAPI.
 
 - [Arquitetura e organização de pastas](docs/architecture.md)
+- [Instalação e teste do backend](backend/README.md)
 - [Requisitos do cliente](docs/product-requirements.md)
 - [Plano da prova de conceito Android](docs/implementation-plan.md)
 
-Etapa atual: estrutura inicial do Android criada. A implementação começa pela validação local de voz, sem frontend web ou integrações de negócio.
+O protótipo envia anúncios simulados ao Android pelo Firebase Cloud Messaging. A agenda real e a integração com WhatsApp ficam para etapas posteriores.
