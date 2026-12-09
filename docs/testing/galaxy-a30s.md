@@ -167,3 +167,8 @@ Usar este aparelho para os testes iniciais de compatibilidade. Registrar aqui a 
 - O APK debug atualizado foi instalado por cima, preservando os dados. No evento `05893bbe-c00d-47f1-8fed-5172a5571b40`, o Android registrou `playback_source=cedar_clip`, recebeu o mesmo `eventId` e concluiu a reprodução; Room confirmou `COMPLETED`, uma tentativa.
 - Durante a reprodução, o SystemUI pediu foco transitório com ducking. O serviço passou a deixar esse tipo de foco continuar sem cancelar o clipe. O usuário confirmou de ouvido a voz Cedar.
 - Este envio confirma o fluxo Python/FCM/Cedar no Galaxy A30s com Android 11. Para a migração, o usuário aceitou os resultados anteriores do piloto Android para app aberto, tela bloqueada, app removido dos recentes e Bluetooth com música, sem repetir a matriz com o backend Python.
+
+## Backend padrão em Python — validação em clone limpo (08/12/2026)
+
+- API executada diretamente de `backend/` a partir do clone limpo da migração `201de89`, com ambiente virtual novo. Saúde e cadastro retornaram HTTP 200 e o envio real retornou HTTP 202.
+- O Galaxy recebeu o evento `3a548ed7-b656-4322-b60a-ba69d44a6fbc` e registrou `playback_source=cedar_clip` e `COMPLETED` na primeira tentativa. O usuário confirmou que ouviu o aviso com a tela bloqueada. O servidor de validação foi encerrado.
