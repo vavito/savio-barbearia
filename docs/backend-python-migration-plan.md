@@ -9,7 +9,7 @@ Marcar cada check após a validação e registrar o resultado observado. Usar o 
 - [x] Conferir as rotas, respostas, configurações e comportamento do Java que servem de referência. Manter o backend Java disponível durante a comparação.
 - [x] Criar a aplicação FastAPI com dependências declaradas e módulos `devices`, `events` e `notifications`. Dentro de cada módulo, separar rotas, DTOs, serviços, domínio e repositório conforme a necessidade.
 
-**Validação concluída:** dependências instaladas em um ambiente virtual limpo com Python 3.15.0, FastAPI 0.165.2 e Uvicorn 0.56.0. O servidor iniciou pelo PowerShell em `127.0.0.1:8080`; `GET /actuator/health` retornou HTTP 200 com `{"status":"UP"}`. O backend Java permanece disponível para comparação.
+**Validação concluída:** dependências instaladas em um ambiente virtual limpo com Python 3.15.0, FastAPI 0.165.2 e Uvicorn 0.56.0. O servidor iniciou pelo PowerShell em `127.0.0.1:8080` e `GET /actuator/health` retornou HTTP 200 com `{"status":"UP"}`. Durante essa etapa, o backend Java serviu de referência para a comparação.
 
 ## 2. Migrar o cadastro de aparelhos
 
@@ -37,7 +37,7 @@ Revisão antes do teste real. A API respondeu com 400 para corpo ou UUID inváli
 
 ## 5. Tornar Python o backend padrão
 
-- [ ] Depois de concluir e aceitar os checks da etapa 4 no Galaxy A30s, retirar o backend Java da árvore ativa e atualizar o README, o guia do notebook, o documento de arquitetura e o `AGENTS.md`.
-- [ ] Documentar instalação, configuração local, execução e envio de teste pelo FastAPI. Manter credenciais fora do Git.
+- [x] Retirar o backend Java da árvore ativa e mover a API FastAPI para `backend/` no commit `201de89`. Atualizar o README, o guia do notebook, a arquitetura e o `AGENTS.md`.
+- [x] Documentar instalação, configuração local, execução e envio de teste pelo FastAPI. Manter credenciais fora do Git.
 
-**Validação:** em um clone limpo, seguir o novo README, iniciar o backend e repetir as chamadas de saúde, cadastro e envio. Registrar o commit da migração e os resultados do Galaxy no guia de testes.
+**Etapa 5 concluída.** Em um clone limpo, a instalação das dependências e a inicialização da API em `127.0.0.1:8080` passaram. Saúde e cadastro retornaram HTTP 200, e o envio FCM real retornou HTTP 202. O Galaxy recebeu o mesmo evento e registrou a reprodução do clipe Cedar como `COMPLETED` na primeira tentativa. O usuário confirmou que ouviu o anúncio com a tela bloqueada. Veja o [registro do Galaxy](testing/galaxy-a30s.md).
