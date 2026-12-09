@@ -1,6 +1,6 @@
 # Sávio Barbearia
 
-O app em `android/` usa Kotlin e Jetpack Compose. O backend em `backend/` usa Java 21 e Spring Boot.
+O app em `android/` usa Kotlin e Jetpack Compose. O backend em `backend/` usa Python e FastAPI. Consulte [o guia do backend](backend/README.md) para execução local e testes com FCM.
 
 ## Implementação do design Android
 
