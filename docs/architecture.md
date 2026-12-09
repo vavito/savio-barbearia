@@ -4,23 +4,22 @@
 
 - Frontend: aplicativo Android nativo, Kotlin + Jetpack Compose + ViewModel. Não haverá frontend web.
 - Android começa com um módulo Gradle `:app`, organizado por funcionalidade.
-- Backend futuro: Java + Spring Boot + PostgreSQL, em uma aplicação organizada por módulos de negócio (pacotes).
-- Primeira entrega: prova de conceito local de anúncios por voz. Backend, FCM, agendamentos, WhatsApp e IA ficam para etapas posteriores.
-- Teste inicial em Samsung, possivelmente Android 12. Registrar modelo e versão reais antes de testar. Repetir posteriormente no Redmi e em versões recentes do Android.
+- Backend: Python com FastAPI, organizado por módulos de negócio. Cadastro de aparelhos em memória no protótipo. PostgreSQL fica para a fase de persistência da agenda.
+- O protótipo cobre anúncios locais e envio remoto pelo Firebase Cloud Messaging (FCM). Agenda real, WhatsApp e geração dinâmica de voz ficam para etapas posteriores.
 
 ## Fluxo dos anúncios
 
 ```mermaid
 flowchart TD
     A[Evento local simulado] --> C[Entrada de eventos]
-    B[FCM - etapa futura] -.-> C
+    B[FastAPI envia pelo FCM] --> C
     C --> D[(Fila persistente local)]
     C --> E[Notificação visual]
     D --> F[Coordenador de anúncios]
     F --> G{Execução e áudio permitidos?}
     G -- Sim --> H[Serviço de reprodução]
     H --> I[Audio Focus]
-    I --> J[TextToSpeech]
+    I --> J[Clipe Cedar de teste ou TextToSpeech]
     J --> K[Registrar conclusão ou falha]
     K --> D
     G -- Não --> L[Manter pendente e informar o usuário]
@@ -30,9 +29,9 @@ A tela Compose envia ações ao ViewModel, que salva eventos no Room e inicia o 
 
 - Fila: um anúncio por vez, identificação única por `eventId`, estados pendente, reproduzindo, concluído, falha, resultado incerto e expirado; validade local de 30 minutos.
 - Persistência: Room para eventos e tentativas; não depender apenas da fila interna do TTS.
-- Voz: TextToSpeech com verificação de `pt-BR` e de voz offline instalada.
+- Voz: o APK debug usa o clipe Cedar para a frase de teste. Os demais anúncios usam TextToSpeech, com verificação de `pt-BR` e de voz offline instalada.
 - Áudio: solicitar `AUDIOFOCUS_GAIN_TRANSIENT`; manter o foco durante anúncios consecutivos e liberá-lo quando a fila ficar ociosa ou a fala for interrompida.
-- Conclusão: usar `UtteranceProgressListener.onDone`. Isso registra término técnico da reprodução, sem comprovar que a pessoa ouviu.
+- Conclusão: o serviço grava o término informado pelo player ou pelo TextToSpeech.
 - Recuperação: preservar pendências e permitir repetição manual. Um evento deixado em reprodução ao encerrar o processo fica com resultado incerto; uma repetição pode falar novamente se a falha ocorrer depois do áudio e antes de gravar a conclusão.
 
 ## Organização do repositório
@@ -40,7 +39,7 @@ A tela Compose envia ações ao ViewModel, que salva eventos no Room e inicia o 
 ```text
 savio_barbearia/
 ├── android/                 # Aplicativo e seu Gradle Wrapper
-├── backend/                 # Futuro: aplicação Spring Boot
+├── backend/                 # API FastAPI e configuração Python
 ├── docs/                    # Arquitetura, plano e resultados dos testes
 ├── infra/                   # Futuro: ambiente local e implantação
 └── README.md
@@ -77,32 +76,30 @@ core/
 
 Gerador de eventos simulados em `src/debug/`. Testes de regras em `src/test/`; testes dependentes do Android em `src/androidTest/`. Evitar `service/` genérico: no Android, Service é um componente específico do sistema.
 
-### Backend futuro
+### Backend
 
-Pacotes dentro de `backend/src/main/java/br/com/saviobarbearia/`:
+Estrutura em `backend/app/`:
 
 ```text
-devices/
-appointments/
-whatsapp/
-notifications/
-events/
-configuration/
-security/
+main.py                      # Criação da API e registro das rotas
+core/                        # Autenticação para as rotas de teste
+devices/                     # Cadastro das instalações Android
+events/                      # Anúncios simulados
+notifications/               # Cliente Firebase Admin
 ```
 
 Dentro de cada módulo de negócio, criar conforme a necessidade:
 
 ```text
-controller/                  # Endpoints HTTP
-dto/                         # Dados de entrada e saída
-service/                     # Coordenação de operações e transações
-domain/                      # Conceitos e regras de negócio
-repository/                  # Consulta e persistência
-client/                      # Integrações externas
+controller.py                # Endpoints HTTP
+dto.py                       # Dados de entrada e saída
+service.py                   # Coordenação das operações
+domain.py                    # Conceitos e regras de negócio
+repository.py                # Consulta e persistência
+client.py                    # Integrações externas
 ```
 
-Um módulo chama operações de outro por seus serviços; evita acessar diretamente seus repositories. Essa organização em camadas é compatível com DDD, sem exigir projetos Maven separados.
+Os módulos compartilham operações por meio de serviços ou clientes. Agenda e WhatsApp ganharão módulos próprios quando forem implementados. Veja [como instalar e executar a API](../backend/README.md).
 
 ## Limites da solução
 
