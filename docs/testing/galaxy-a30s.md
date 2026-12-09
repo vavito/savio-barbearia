@@ -159,3 +159,10 @@ Usar este aparelho para os testes iniciais de compatibilidade. Registrar aqui a 
 - Manifesto habilita o modo FID. `AnnouncementMessagingService` salva o FID e horário confirmado pelo callback no armazenamento privado; o diagnóstico solicita registro/atualização e exibe somente estado e horário, sem revelar o identificador.
 - Script de teste atualizado para ler o FID do armazenamento privado sem imprimi-lo e enviá-lo como destino individual. Build e instalação passaram no A30s; o callback registrou o FID e seu horário.
 - Reenvio do evento já concluído `queue-check-20261127-01` chegou como duplicado. Room permaneceu com uma linha `COMPLETED`, tentativa 1; não voltou à fila nem repetiu a fala.
+
+## Backend Python — FCM real com o APK atual (08/12/2026)
+
+- FastAPI iniciado localmente no notebook com a credencial Firebase de teste carregada pelo ambiente; credencial e FID não foram exibidos nem enviados ao Git.
+- Cadastro do Galaxy pela rota Python retornou HTTP 200; envio de `announcement.v1` retornou HTTP 202 e foi aceito pelo Firebase.
+- O log do Android recebeu o mesmo `eventId` e solicitou a reprodução. O Room confirmou esse evento como `COMPLETED`, uma tentativa; o log de reprodução também registrou `COMPLETED`.
+- O usuário ainda precisa confirmar que ouviu o toque e a voz Cedar. Este envio confirma o fluxo técnico no Galaxy A30s com Android 11; os cenários de tela bloqueada, app removido dos recentes e Bluetooth ainda precisam ser repetidos com o backend Python.
