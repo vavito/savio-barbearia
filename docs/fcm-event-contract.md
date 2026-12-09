@@ -24,6 +24,6 @@ Para repetir o ensaio em desenvolvimento, com A30s conectado, registro FID confi
 ./scripts/Send-FcmQueueProbe.ps1 -EventId "meu-teste-unico"
 ```
 
-Repetir o mesmo ID verifica a deduplicação. O script é uma ferramenta local de teste; a implementação Spring Boot permanece na etapa 3. Não imprime identificador ou chave privada. A aceitação pelo FCM não confirma entrega; conferir o diagnóstico e a fila do aparelho.
+Repetir o mesmo ID verifica a deduplicação. O script local envia diretamente ao FCM e mantém o FID e a chave privada fora da saída. Para testar o envio pela API FastAPI, siga o [guia do backend](../backend/README.md). Após o aceite do FCM, confira a entrega no diagnóstico e na fila do aparelho.
 
 O app registra a instalação por Firebase Installation ID (FID), método recomendado atualmente pelo Firebase. O identificador fica apenas no armazenamento privado do app; o script local o lê sem exibi-lo e envia usando `message.fid`. O callback de registro atualiza o valor e o horário sempre que o Firebase confirma ou renova o registro.
