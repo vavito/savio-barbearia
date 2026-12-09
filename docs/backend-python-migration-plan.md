@@ -31,9 +31,9 @@ Marcar cada check após a validação e registrar o resultado observado. Usar o 
 Revisão antes do teste real. A API respondeu com 400 para corpo ou UUID inválido, sem ecoar o conteúdo da requisição. A validação local capturou a mensagem serializada pelo Firebase Admin com FID, prioridade alta e TTL de 120 segundos. Também confirmou os logs de tentativa, aceite e falha e os retornos 503 para falha de credencial e 502 para falha de envio simulada.
 
 - [x] Rodar o backend Python com a configuração Firebase de teste no notebook. Registrar o Galaxy A30s e enviar pela rota Python sem recompilar o APK.
-- [ ] Repetir três cenários do piloto: app aberto, tela bloqueada e app removido dos recentes. Usar a caixa Bluetooth com música em um deles para conferir pausa e retomada.
+- [x] Aceitar os resultados anteriores do piloto Android para app aberto, tela bloqueada, app removido dos recentes e Bluetooth com música. O usuário dispensou a repetição desses cenários para a migração do backend.
 
-**Validação do primeiro envio real:** backend Python recebeu HTTP 200 no cadastro e HTTP 202 no envio; o Firebase aceitou e o Android recebeu o mesmo `eventId`. Após atualizar o APK, o log confirmou uso do clipe Cedar, o Room registrou `COMPLETED` em uma tentativa e o usuário confirmou a voz Cedar. A repetição nos cenários de app aberto, tela bloqueada e app removido dos recentes, incluindo Bluetooth em um deles, continua pendente.
+**Etapa 4 concluída.** O cadastro via Python retornou HTTP 200 e o envio retornou HTTP 202. O Firebase aceitou o envio e o Android recebeu o mesmo `eventId`. Após atualizar o APK, o log confirmou o uso do clipe Cedar, o Room registrou `COMPLETED` em uma tentativa e o usuário confirmou a voz Cedar. A matriz do piloto foi aceita com base nos testes anteriores do Android, sem repetição com o backend Python.
 
 ## 5. Tornar Python o backend padrão
 
