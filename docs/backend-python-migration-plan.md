@@ -24,20 +24,20 @@ Marcar cada check após a validação e registrar o resultado observado. Usar o 
 - [x] Carregar as credenciais Firebase pelo ambiente. O Firebase Admin Python oferece envio por FID, então a implementação usa o SDK.
 - [x] Preservar os códigos de resposta e os logs de tentativa, aceite e falha, com correlação por `eventId`.
 
-**Validação local concluída:** com um cliente FCM simulado, a rota retornou HTTP 202 com `eventId` e `fcmMessageId`. O payload preservou `announcement.v1`, texto, destino FID, prioridade alta, TTL FCM de 120 segundos e validade de 30 minutos. Aparelho desconhecido retornou 404, credenciais indisponíveis 503 e falha FCM 502. Logs correlacionam envio e falha por `eventId`, sem FID ou credencial. O envio real pelo Firebase será validado no Redmi na etapa 4.
+**Validação local concluída:** com um cliente FCM simulado, a rota retornou HTTP 202 com `eventId` e `fcmMessageId`. O payload preservou `announcement.v1`, texto, destino FID, prioridade alta, TTL FCM de 120 segundos e validade de 30 minutos. Aparelho desconhecido retornou 404, credenciais indisponíveis 503 e falha FCM 502. Logs correlacionam envio e falha por `eventId`, sem FID ou credencial. O envio real pelo Firebase foi iniciado na etapa 4.
 
-## 4. Validar com o APK atual no Redmi A5
+## 4. Validar com o APK atual no Galaxy A30s
 
-Revisão antes do teste no Redmi. A API respondeu com 400 para corpo ou UUID inválido, sem ecoar o conteúdo da requisição. A validação local capturou a mensagem serializada pelo Firebase Admin com FID, prioridade alta e TTL de 120 segundos. Também confirmou os logs de tentativa, aceite e falha e os retornos 503 para falha de credencial e 502 para falha de envio simulada. A chamada de rede foi simulada.
+Revisão antes do teste real. A API respondeu com 400 para corpo ou UUID inválido, sem ecoar o conteúdo da requisição. A validação local capturou a mensagem serializada pelo Firebase Admin com FID, prioridade alta e TTL de 120 segundos. Também confirmou os logs de tentativa, aceite e falha e os retornos 503 para falha de credencial e 502 para falha de envio simulada.
 
-- [ ] Rodar o backend Python com a configuração Firebase de teste no notebook. Registrar o Redmi e enviar pela rota Python sem recompilar o APK.
+- [x] Rodar o backend Python com a configuração Firebase de teste no notebook. Registrar o Galaxy A30s e enviar pela rota Python sem recompilar o APK.
 - [ ] Repetir três cenários do piloto: app aberto, tela bloqueada e app removido dos recentes. Usar a caixa Bluetooth com música em um deles para conferir pausa e retomada.
 
-**Validação:** para cada envio, correlacionar aceite do Firebase, recebimento no Android e estado `COMPLETED` no Room pelo mesmo `eventId`. Confirmar de ouvido o toque e a voz Cedar. Se a entrega atrasar ou ficar pendente, registrar o cenário e o estado observado antes de considerar o check aprovado.
+**Validação do primeiro envio real:** backend Python recebeu HTTP 200 no cadastro e HTTP 202 no envio; o Firebase aceitou e o Android recebeu o mesmo `eventId`. O Room registrou `COMPLETED`, uma tentativa. Falta o usuário confirmar de ouvido o toque e a voz Cedar; os três cenários do piloto também continuam pendentes.
 
 ## 5. Tornar Python o backend padrão
 
-- [ ] Depois do aceite no Redmi, retirar o backend Java da árvore ativa e atualizar o README, o guia do notebook, o documento de arquitetura e o `AGENTS.md`.
+- [ ] Depois de concluir e aceitar os checks da etapa 4 no Galaxy A30s, retirar o backend Java da árvore ativa e atualizar o README, o guia do notebook, o documento de arquitetura e o `AGENTS.md`.
 - [ ] Documentar instalação, configuração local, execução e envio de teste pelo FastAPI. Manter credenciais fora do Git.
 
-**Validação:** em um clone limpo, seguir o novo README, iniciar o backend e repetir as chamadas de saúde, cadastro e envio. Registrar o commit da migração e os resultados do Redmi no guia de testes.
+**Validação:** em um clone limpo, seguir o novo README, iniciar o backend e repetir as chamadas de saúde, cadastro e envio. Registrar o commit da migração e os resultados do Galaxy no guia de testes.
