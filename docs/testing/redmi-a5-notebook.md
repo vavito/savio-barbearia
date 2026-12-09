@@ -3,10 +3,10 @@
 ## Preparar o notebook
 
 1. Clone o repositório privado. Se já tiver uma cópia local, atualize com `git pull`.
-2. Instale Java 21, Android SDK com a plataforma e Build Tools 37 e Platform Tools (ADB). Configure a localização do SDK no Android Studio ou em `android/local.properties`.
+2. Instale Java 21 para compilar o APK, Android SDK com a plataforma e Build Tools 37 e Platform Tools (ADB). Para executar o backend, instale Python 3.12 ou superior e PowerShell 7. Configure a localização do SDK no Android Studio ou em `android/local.properties`.
 3. Coloque o arquivo de configuração do projeto Firebase de teste em `android/app/google-services.json`. Ele está ignorado no Git.
 4. Configure a credencial de envio do Firebase no notebook e aponte `GOOGLE_APPLICATION_CREDENTIALS` para o arquivo guardado fora do repositório. No PowerShell, confirme que a variável está disponível no processo que inicia o backend.
-5. Na pasta `android/`, rode `.\gradlew.bat :app:assembleDebug`. Na pasta `backend/`, siga o [README do backend](../../backend/README.md) para executar localmente com a chave de teste definida.
+5. Na pasta `android/`, rode `.\gradlew.bat :app:assembleDebug` se precisar gerar o APK. Na pasta `backend/`, siga o [guia do FastAPI](../../backend/README.md) para instalar as dependências, executar a API e testar o envio.
 
 ## Na barbearia
 
