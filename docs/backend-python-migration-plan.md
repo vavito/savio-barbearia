@@ -33,7 +33,7 @@ Revisão antes do teste real. A API respondeu com 400 para corpo ou UUID inváli
 - [x] Rodar o backend Python com a configuração Firebase de teste no notebook. Registrar o Galaxy A30s e enviar pela rota Python sem recompilar o APK.
 - [ ] Repetir três cenários do piloto: app aberto, tela bloqueada e app removido dos recentes. Usar a caixa Bluetooth com música em um deles para conferir pausa e retomada.
 
-**Validação do primeiro envio real:** backend Python recebeu HTTP 200 no cadastro e HTTP 202 no envio; o Firebase aceitou e o Android recebeu o mesmo `eventId`. O Room registrou `COMPLETED`, uma tentativa. Falta o usuário confirmar de ouvido o toque e a voz Cedar; os três cenários do piloto também continuam pendentes.
+**Validação do primeiro envio real:** backend Python recebeu HTTP 200 no cadastro e HTTP 202 no envio; o Firebase aceitou e o Android recebeu o mesmo `eventId`. Após atualizar o APK, o log confirmou uso do clipe Cedar, o Room registrou `COMPLETED` em uma tentativa e o usuário confirmou a voz Cedar. A repetição nos cenários de app aberto, tela bloqueada e app removido dos recentes, incluindo Bluetooth em um deles, continua pendente.
 
 ## 5. Tornar Python o backend padrão
 
