@@ -1,27 +1,42 @@
 # Backend da barbearia
 
-Aplicação Spring Boot com Java 21 e Maven Wrapper. Os pacotes de negócio são `devices` (instalações Android), `events` (eventos de anúncio) e `notifications` (entrega por FCM).
+API em Python 3.12 ou superior com FastAPI. Os módulos são `devices` (cadastro de instalações), `events` (anúncios simulados) e `notifications` (envio pelo Firebase Cloud Messaging).
 
-No PowerShell, a partir desta pasta, execute:
+## Instalar e iniciar
+
+Escolha uma chave temporária para esta sessão de teste. No PowerShell 7, a partir de `backend/`:
 
 ```powershell
-.\mvnw.cmd spring-boot:run
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e .
+
+$env:SAVIO_TEST_API_KEY = Read-Host 'Chave temporária SAVIO_TEST_API_KEY' -MaskInput
+$env:SAVIO_FIREBASE_PROJECT_ID = 'savio-barbearia-teste'
+$env:GOOGLE_APPLICATION_CREDENTIALS = 'C:\caminho\fora-do-repositorio\firebase-admin.json'
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8080
 ```
 
-O servidor escuta em `127.0.0.1:8080`. A rota `GET /actuator/health` responde com `{"status":"UP"}` quando a aplicação está disponível.
+Use o caminho da sua credencial de serviço do Firebase. Guarde o arquivo fora do repositório. A chave temporária `SAVIO_TEST_API_KEY` protege as rotas de teste e deve ser a mesma no servidor e no cliente.
 
-## Cadastro de aparelho para teste
+Em outro terminal, consulte a saúde com `Invoke-RestMethod http://127.0.0.1:8080/actuator/health`. A resposta é `{"status":"UP"}`. A documentação interativa fica em [localhost:8080/docs](http://127.0.0.1:8080/docs).
 
-Defina `SAVIO_TEST_API_KEY` no ambiente do servidor antes de iniciá-lo. Envie `PUT /api/test/devices/{deviceId}` com o cabeçalho `X-Test-Api-Key` e um corpo JSON no formato `{"fid":"<FID da instalação Android>"}`.
+## Cadastrar o aparelho e enviar um anúncio
 
-Escolha um UUID para o aparelho e reutilize esse UUID quando o FID mudar. A resposta contém o UUID e o horário da atualização. O cadastro fica em memória e precisa ser refeito após reiniciar o backend.
+Conecte pelo ADB o aparelho de teste com o APK debug instalado e aberto. Confirme o registro no diagnóstico do app. Com um único aparelho conectado, execute no segundo terminal:
 
-A rota responde com `401` se a chave estiver ausente ou incorreta, `503` se a chave do servidor estiver sem configuração e `400` para um FID inválido.
+```powershell
+$adb = Join-Path $env:LOCALAPPDATA 'Android\Sdk\platform-tools\adb.exe'
+[xml]$probe = (& $adb shell run-as br.com.saviobarbearia cat shared_prefs/fcm_probe.xml) -join ''
+$fid = ($probe.map.string | Where-Object name -eq 'installation_id').InnerText
+if (-not $fid) { throw 'Confirme o registro do Firebase no diagnóstico do app.' }
 
-## Envio de anúncio simulado
+$localApiKey = Read-Host 'Chave temporária SAVIO_TEST_API_KEY' -MaskInput
+$headers = @{'X-Test-Api-Key' = $localApiKey}
+$deviceId = [guid]::NewGuid()
+$deviceUrl = "http://127.0.0.1:8080/api/test/devices/$deviceId"
+$body = @{fid = $fid} | ConvertTo-Json -Compress
+Invoke-RestMethod -Uri $deviceUrl -Method Put -Headers $headers -ContentType 'application/json' -Body $body
+Invoke-RestMethod -Uri "$deviceUrl/announcements" -Method Post -Headers $headers
+```
 
-Com o aparelho cadastrado, envie `POST /api/test/devices/{deviceId}/announcements` com o mesmo cabeçalho e sem corpo. O backend usa a credencial indicada por `GOOGLE_APPLICATION_CREDENTIALS` e o projeto configurado em `savio.firebase.project-id`.
-
-O HTTP 202 devolve `eventId` e `fcmMessageId` após o aceite pelo Firebase. Confira a entrega no diagnóstico do Android pelo mesmo `eventId`. Se o anúncio ficar pendente, use **Processar pendentes**.
-
-Consulte `fcm_send_attempt`, `fcm_send_accepted` e `fcm_send_failed` no console do servidor. Os três registros incluem `eventId` e `deviceId`. O aceite inclui `fcmMessageId`, e as falhas incluem apenas códigos ou motivos definidos pelo backend. A entrega é confirmada pelo diagnóstico do Android.
+O cadastro fica em memória. Refaça-o após reiniciar a API e use o mesmo UUID para atualizar o FID durante a sessão. O envio retorna HTTP 202, `eventId` e `fcmMessageId` quando o Firebase aceita a mensagem. Confira o mesmo `eventId` no diagnóstico e na fila do Android para verificar a entrega e a reprodução. O console registra tentativa, aceite ou falha com `eventId`. Se o evento ficar pendente, abra o aplicativo e use **Processar pendentes**.
